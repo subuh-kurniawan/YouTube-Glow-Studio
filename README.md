@@ -15,9 +15,14 @@
 
 ---
 
-## 📸 Screenshots Showcase
+## 📸 Screenshots & Video Demo Showcase
 
 <div align="center">
+
+### 🎥 Live Video Demo
+https://github.com/user-attachments/assets/ or [▶️ Tonton Demonstrasi Video Langsung](./CleanShot%202026-11-26%20at%2019.56.26.mp4)
+
+<br/><br/>
 
 ### 🎬 Theater Mode with Seamless Transparent Glow
 <img src="./Screenshot%202026-11-27%20at%2002.37.03.jpg" alt="Theater Mode Glow" width="100%" />
