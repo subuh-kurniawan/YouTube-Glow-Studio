@@ -11279,15 +11279,21 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
     });
   };
   const startIfWatchPageHasVideo = () => {
-    if (!isWatchPageUrl() || window.ambientlight.isOnVideoPage) {
+    if (!isWatchPageUrl()) {
       getWatchPageViewObserver().disconnect();
-      return;
+      return false;
     }
     const videoElem = document.querySelector(watchSelectors.map(selector => `ytd-app ${selector} video.html5-main-video`).join(', '));
-    if (!videoElem) return;
+    if (!videoElem) return false;
     getWatchPageViewObserver().disconnect();
+    document.documentElement.toggleAttribute('data-ambientlight-enabled', true);
+    document.documentElement.toggleAttribute('dark', true);
     window.ambientlight.isOnVideoPage = true;
+    if (window.ambientlight.videoElem !== videoElem) {
+      window.ambientlight.initVideoElem(videoElem);
+    }
     window.ambientlight.start();
+    return true;
   };
   const detectPageTransitions = ytdAppElem => {
     on(document, 'yt-navigate-start', function onYtNavigateStart() {
@@ -11299,9 +11305,18 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
     on(document, 'yt-navigate-finish', async function onYtNavigateFinish() {
       getWatchPageViewObserver().disconnect();
       if (isWatchPageUrl()) {
+        document.documentElement.toggleAttribute('data-ambientlight-enabled', true);
+        document.documentElement.toggleAttribute('dark', true);
         window.ambientlight.isOnVideoPage = true;
-        startIfWatchPageHasVideo();
-        if (!window.ambientlight.isOnVideoPage) {
+        const videoElem = document.querySelector(watchSelectors.map(selector => `ytd-app ${selector} video.html5-main-video`).join(', '));
+        if (videoElem && window.ambientlight) {
+          if (window.ambientlight.videoElem !== videoElem) {
+            window.ambientlight.initVideoElem(videoElem);
+          }
+          await window.ambientlight.start();
+          await window.ambientlight.updateStyles();
+          await window.ambientlight.optionalFrame(true);
+        } else {
           detectWatchPageVideo(ytdAppElem);
         }
       } else {

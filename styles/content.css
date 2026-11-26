@@ -414,10 +414,13 @@ html[data-ambientlight-enabled] #content.ytd-app,
 html[data-ambientlight-enabled] #columns,
 html[data-ambientlight-enabled] #primary,
 html[data-ambientlight-enabled] #secondary,
+html[data-ambientlight-enabled] #below,
+html[data-ambientlight-enabled] ytd-watch-metadata,
 html[data-ambientlight-enabled] #player-theater-container,
 html[data-ambientlight-enabled] .html5-video-player,
 html[data-ambientlight-enabled] .html5-video-container {
   background-color: transparent !important;
+  background: transparent !important;
 }
 html[data-ambientlight-enabled][dark] ytd-app {
   --ytal-page-background: #000;

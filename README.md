@@ -20,7 +20,17 @@
 <div align="center">
 
 ### 🎥 Live Video Demo
-https://github.com/user-attachments/assets/ or [▶️ Tonton Demonstrasi Video Langsung](./CleanShot%202026-11-26%20at%2019.56.26.mp4)
+<a href="https://github.com/subuh-kurniawan/YouTube-Glow-Studio/raw/main/CleanShot%202026-11-26%20at%2019.56.26.mp4" target="_blank">
+  <img src="./demo-preview.gif" alt="YouTube Glow Studio Live Demo Preview" width="100%" style="border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);" />
+</a>
+
+<p align="center">
+  <b>▶️ <a href="https://github.com/subuh-kurniawan/YouTube-Glow-Studio/raw/main/CleanShot%202026-11-26%20at%2019.56.26.mp4">Klik di sini untuk Memutar / Mengunduh Rekaman Video Kualitas Penuh 60 FPS (CleanShot 2026-11-26 at 19.56.26.mp4)</a></b>
+</p>
+
+<video src="https://github.com/subuh-kurniawan/YouTube-Glow-Studio/raw/main/CleanShot%202026-11-26%20at%2019.56.26.mp4" controls="controls" width="100%" style="border-radius: 12px;">
+  Your browser does not support the video tag.
+</video>
 
 <br/><br/>
 
