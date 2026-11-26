@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=520, initial-scale=1.0" />
+  <title>YouTube Glow Studio - Settings</title>
+  <link rel="stylesheet" href="styles/options.css">
+</head>
+
+<body>
+  <div class="ambient-glow-bg"></div>
+
+  <main>
+    <header class="app-header">
+      <div class="header-content">
+        <div class="header-logo-badge">
+          <span class="logo-icon">✨</span>
+          <span class="badge-status">STUDIO EDITION</span>
+        </div>
+        <h1>YouTube <span class="gradient-text">Glow Studio</span></h1>
+        <p class="header-tagline">Studio pencahayaan ambien (ambilight) sinematik dan modern untuk video YouTube™.</p>
+      </div>
+    </header>
+
+    <!-- REAL-TIME AMBIENT GLOW STUDIO PREVIEW -->
+    <section class="card preview-card">
+      <div class="card-title">
+        <span class="title-icon">👁️</span>
+        <h2>Live Studio Glow Preview</h2>
+        <span class="badge-preview-status" id="previewPresetBadge">🎬 Cinema Ultra</span>
+      </div>
+      <p class="card-desc">Simulasi visual real-time efek ambient light sesuai preset dan pengaturan aktif:</p>
+      
+      <div class="preview-stage-container">
+        <!-- Ambient Glow Aura -->
+        <div class="preview-ambient-aura" id="previewAmbientAura"></div>
+        
+        <!-- Video Player Mockup -->
+        <div class="preview-screen-mockup" id="previewScreenMockup">
+          <div class="preview-screen-content">
+            <div class="preview-video-visual">
+              <span class="preview-play-icon">▶</span>
+              <div class="preview-live-bars">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="preview-letterbox-bar preview-letterbox-top"></div>
+            <div class="preview-letterbox-bar preview-letterbox-bottom"></div>
+          </div>
+          <div class="preview-player-bar">
+            <div class="preview-bar-progress"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HARDWARE DETECTION & AUTO-TUNE SECTION -->
+    <section class="card hardware-card">
+      <div class="card-title">
+        <span class="title-icon">💻</span>
+        <h2>Hardware Performance Profiler</h2>
+        <span class="badge-tier" id="hwTierBadge">DETECTING...</span>
+      </div>
+      <p class="card-desc">Deteksi otomatis kemampuan GPU dan refresh rate monitor Anda untuk kualitas pendaran ambilight terbaik tanpa lag:</p>
+      
+      <div class="hw-stats-grid">
+        <div class="hw-stat-item">
+          <span class="hw-stat-label">GPU Renderer</span>
+          <span class="hw-stat-value" id="hwGpuModel">Mendeteksi...</span>
+        </div>
+        <div class="hw-stat-item">
+          <span class="hw-stat-label">Display Sync</span>
+          <span class="hw-stat-value" id="hwDisplayHz">-- Hz</span>
+        </div>
+        <div class="hw-stat-item">
+          <span class="hw-stat-label">CPU Cores</span>
+          <span class="hw-stat-value" id="hwCpuCores">-- Cores</span>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE MODES ROW -->
+      <div class="perf-modes-container">
+        <span class="perf-modes-label">PILIH PROFIL PERFORMA:</span>
+        <div class="perf-modes-grid">
+          <button type="button" class="perf-mode-btn" data-perf-mode="eco">
+            <span class="perf-mode-icon">🔋</span>
+            <div class="perf-mode-details">
+              <span class="perf-mode-name">Hemat Baterai</span>
+              <span class="perf-mode-sub">30 FPS • Hemat Daya</span>
+            </div>
+          </button>
+
+          <button type="button" class="perf-mode-btn is-active" data-perf-mode="moderate">
+            <span class="perf-mode-icon">⚖️</span>
+            <div class="perf-mode-details">
+              <span class="perf-mode-name">Moderate</span>
+              <span class="perf-mode-sub">60 FPS • Seimbang</span>
+            </div>
+          </button>
+
+          <button type="button" class="perf-mode-btn" data-perf-mode="max">
+            <span class="perf-mode-icon">🚀</span>
+            <div class="perf-mode-details">
+              <span class="perf-mode-name">Max Ultra</span>
+              <span class="perf-mode-sub">120Hz+ • Full Quality</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="hw-action-row">
+        <button type="button" class="btn btn-auto-tune" id="autoTuneBtn">
+          ⚡ Auto-Tune Otomatis Sesuai GPU Saya
+        </button>
+        <span class="auto-tune-status" id="autoTuneStatus"></span>
+      </div>
+    </section>
+
+    <!-- QUICK PRESETS SECTION -->
+    <section class="card presets-card">
+      <div class="card-title">
+        <span class="title-icon">⚡</span>
+        <h2>Quick Style Presets</h2>
+      </div>
+      <p class="card-desc">Terapkan gaya pencahayaan siap pakai instan dengan satu klik (Shortcut: <code>Shift + G</code> di video):</p>
+      
+      <div class="presets-grid">
+        <button class="preset-btn" data-preset="cinema">
+          <div class="preset-icon-wrapper">🎬</div>
+          <div class="preset-info">
+            <span class="preset-name">Cinema Ultra</span>
+            <span class="preset-desc">Glow luas, blur lembut & sinematik</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="neon">
+          <div class="preset-icon-wrapper">⚡</div>
+          <div class="preset-info">
+            <span class="preset-name">Cyberpunk Neon</span>
+            <span class="preset-desc">Vibrant +45%, tajam & kontras tinggi</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="cozy">
+          <div class="preset-icon-wrapper">☕</div>
+          <div class="preset-info">
+            <span class="preset-name">Cozy Amber</span>
+            <span class="preset-desc">Warm 2800K, lembut & nyaman di mata</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="anime">
+          <div class="preset-icon-wrapper">🌸</div>
+          <div class="preset-info">
+            <span class="preset-name">Anime Pop</span>
+            <span class="preset-desc">Warna pastel cerah & kontras tepi</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="space">
+          <div class="preset-icon-wrapper">🌌</div>
+          <div class="preset-info">
+            <span class="preset-name">Deep Space</span>
+            <span class="preset-desc">Pure black dengan dynamic bloom</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="synthwave">
+          <div class="preset-icon-wrapper">📼</div>
+          <div class="preset-info">
+            <span class="preset-name">Retro Synthwave</span>
+            <span class="preset-desc">Estetika 80s magenta-cyan neon</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="esports">
+          <div class="preset-icon-wrapper">🎮</div>
+          <div class="preset-info">
+            <span class="preset-name">Esports Arena</span>
+            <span class="preset-desc">Zero lag 0ms, tajam & presisi</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="oled">
+          <div class="preset-icon-wrapper">🌙</div>
+          <div class="preset-info">
+            <span class="preset-name">OLED Deep Night</span>
+            <span class="preset-desc">Pure black & debanding nyaman</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="eco">
+          <div class="preset-icon-wrapper">🍃</div>
+          <div class="preset-info">
+            <span class="preset-name">Smooth Eco</span>
+            <span class="preset-desc">30fps cap & hemat baterai</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="aurora">
+          <div class="preset-icon-wrapper">🌈</div>
+          <div class="preset-info">
+            <span class="preset-name">Vivid Aurora</span>
+            <span class="preset-desc">Pancaran spektrum warna dinamis</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="vaporwave">
+          <div class="preset-icon-wrapper">🔮</div>
+          <div class="preset-info">
+            <span class="preset-name">Vaporwave Dream</span>
+            <span class="preset-desc">Lo-fi dreamy pastel & saturasi 2.2x</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="matrix">
+          <div class="preset-icon-wrapper">🦠</div>
+          <div class="preset-info">
+            <span class="preset-name">Matrix Overdrive</span>
+            <span class="preset-desc">Hijau terminal cyber neon & kontras</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="bloodmoon">
+          <div class="preset-icon-wrapper">🩸</div>
+          <div class="preset-info">
+            <span class="preset-name">Blood Moon</span>
+            <span class="preset-desc">Crimson dark bloom merah darah</span>
+          </div>
+        </button>
+
+        <button class="preset-btn" data-preset="frost">
+          <div class="preset-icon-wrapper">❄️</div>
+          <div class="preset-info">
+            <span class="preset-name">Arctic Frost</span>
+            <span class="preset-desc">Ice blue kristal sejuk & menenangkan</span>
+          </div>
+        </button>
+
+        <button class="preset-btn preset-btn--default" data-preset="default">
+          <div class="preset-icon-wrapper">🔄</div>
+          <div class="preset-info">
+            <span class="preset-name">Default</span>
+            <span class="preset-desc">Kembalikan ke profil standar</span>
+          </div>
+        </button>
+      </div>
+
+      <div id="presetFeedback" class="preset-feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- THEATER LAYOUT OVERRIDES (NETFLIX, KODI, APPLE TV, ZEN) -->
+    <section class="card layout-card">
+      <div class="card-title">
+        <span class="title-icon">🎭</span>
+        <h2>Theater Layout Overrides</h2>
+        <span class="badge-tier" id="layoutActiveBadge">STANDAR YOUTUBE</span>
+      </div>
+      <p class="card-desc">Ubah tampilan tata letak halaman YouTube sesuai selera Anda (Shortcut: <code>Shift + L</code> di video):</p>
+      
+      <div class="layout-modes-grid">
+        <button type="button" class="layout-tile-btn is-active" data-layout="default">
+          <span class="layout-tile-icon">🔴</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">YouTube Standar</span>
+            <span class="layout-tile-sub">Tata letak bawaan asli YouTube</span>
+          </div>
+        </button>
+
+        <button type="button" class="layout-tile-btn" data-layout="netflix">
+          <span class="layout-tile-icon">🍿</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">Netflix Cinema</span>
+            <span class="layout-tile-sub">Full-bleed hero & carousel horizontal</span>
+          </div>
+        </button>
+
+        <button type="button" class="layout-tile-btn" data-layout="kodi">
+          <span class="layout-tile-icon">🛋️</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">Kodi 10ft Center</span>
+            <span class="layout-tile-sub">Leanback TV, bold font & dark slate</span>
+          </div>
+        </button>
+
+        <button type="button" class="layout-tile-btn" data-layout="appletv">
+          <span class="layout-tile-icon">🍏</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">Apple TV+ Glass</span>
+            <span class="layout-tile-sub">Liquid frosted glass & pill buttons</span>
+          </div>
+        </button>
+
+        <button type="button" class="layout-tile-btn" data-layout="zen">
+          <span class="layout-tile-icon">🧘</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">Zen Focus Minimalist</span>
+            <span class="layout-tile-sub">Bebas distraksi, hanya video & glow</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- CINEMATIC VIDEO COLOR GRADE FILTERS -->
+    <section class="card layout-card">
+      <div class="card-title">
+        <span class="title-icon">🎞️</span>
+        <h2>Cinematic Video Color Grade</h2>
+        <span class="badge-tier" id="filterActiveBadge">OFF (NORMAL)</span>
+      </div>
+      <p class="card-desc">Terapkan color grading sinematik langsung pada frame video (Shortcut: <code>Shift + F</code> di video):</p>
+      
+      <div class="layout-modes-grid">
+        <button type="button" class="filter-tile-btn is-active" data-filter="none">
+          <span class="layout-tile-icon">🎬</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">Normal Asli</span>
+            <span class="layout-tile-sub">Warna asli video tanpa filter</span>
+          </div>
+        </button>
+
+        <button type="button" class="filter-tile-btn" data-filter="noir">
+          <span class="layout-tile-icon">🎥</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">Classic Film Noir</span>
+            <span class="layout-tile-sub">Hitam putih kaya kontras bioskop 1940</span>
+          </div>
+        </button>
+
+        <button type="button" class="filter-tile-btn" data-filter="cyberpunk">
+          <span class="layout-tile-icon">⚡</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">Cyberpunk Vivid</span>
+            <span class="layout-tile-sub">Saturasi +45% & deep neon tone</span>
+          </div>
+        </button>
+
+        <button type="button" class="filter-tile-btn" data-filter="amber">
+          <span class="layout-tile-icon">☕</span>
+          <div class="layout-tile-info">
+            <span class="layout-tile-title">Cozy Warm Amber</span>
+            <span class="layout-tile-sub">Tone keemasan hangat 3000K</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SMART EFFECTS & NEXT-GEN FEATURES -->
+    <section class="card">
+      <div class="card-title">
+        <span class="title-icon">✨</span>
+        <h2>Smart Effects & Fitur Cerdas</h2>
+      </div>
+      <p class="card-desc">Aktifkan modul efek pintar otomatis untuk pengalaman menonton sinematik:</p>
+
+      <div class="smart-toggles-grid">
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">🎵 Multi-Band Audio-Reactive (Beat Sync)</span>
+            <span class="toggle-desc">Ambient glow berdenyut multi-frekuensi mengikuti hentakan sub-bass, vokal mid, dan treble video secara dinamis.</span>
+          </div>
+          <input type="checkbox" id="toggleAudioReactive" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">🌟 Cinematic Atmosphere Particles (Starlight Embers)</span>
+            <span class="toggle-desc">Partikel cahaya berpendar mengambang organik di sekitar perimeter video yang responsif terhadap audio.</span>
+          </div>
+          <input type="checkbox" id="toggleParticles" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">💥 Audio-Reactive Kick Burst 2.0 (Drop Shockwave)</span>
+            <span class="toggle-desc">Denyut aura shockwave mendalam saat dentuman bass & drop musik elektronik/akustik terjadi.</span>
+          </div>
+          <input type="checkbox" id="toggleKickBurst" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">🌌 Anamorphic Cinematic Lens Flare</span>
+            <span class="toggle-desc">Garis pendaran cahaya horizontal gaya lensa anamorphic bioskop sci-fi Hollywood pada frame terang.</span>
+          </div>
+          <input type="checkbox" id="toggleAnamorphicFlare" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">⚡ Intelligent Eco-GPU Dynamic Scaler</span>
+            <span class="toggle-desc">Penghemat daya pintar: turunkan beban GPU pada frame hening/statis, lompat instan ke 60Hz saat ada aksi.</span>
+          </div>
+          <input type="checkbox" id="toggleEcoGpuDynamic" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">🌙 Circadian Night Shift (Auto Warm)</span>
+            <span class="toggle-desc">Otomatis menghangatkan spektrum warna glow pada jam 20:00 - 06:00 agar mata tidak lelah.</span>
+          </div>
+          <input type="checkbox" id="toggleNightShift" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">📐 Smart 21:9 Letterbox Auto-Crop</span>
+            <span class="toggle-desc">Deteksi & potong bar hitam film bioscope otomatis agar cahaya glow memancar utuh.</span>
+          </div>
+          <input type="checkbox" id="toggleLetterboxCrop" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">📺 Retro CRT Scanlines</span>
+            <span class="toggle-desc">Efek garis pindaian tabung TV retro 90-an untuk pengalaman menonton vintage.</span>
+          </div>
+          <input type="checkbox" id="toggleCrtScanlines" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">🎬 Cinema Theater Vignette</span>
+            <span class="toggle-desc">Bayangan gelap halus di tepi frame video layaknya proyektor film 35mm bioskop.</span>
+          </div>
+          <input type="checkbox" id="toggleCinemaVignette" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">💡 Smart Room Light Sync (WLED & Hue)</span>
+            <span class="toggle-desc">Sinkronisasi warna ambien ke lampu strip WLED atau Philips Hue kamar Anda.</span>
+          </div>
+          <input type="checkbox" id="toggleSmartLight" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">🫁 Ambient Breathing on Pause</span>
+            <span class="toggle-desc">Efek denyut pencahayaan glow organik yang rileks saat video dihentikan sejenak.</span>
+          </div>
+          <input type="checkbox" id="togglePauseBreathing" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">✨ Interactive Spotlight Mouse Glow</span>
+            <span class="toggle-desc">Arah sorotan cahaya glow di belakang video mengikuti pergerakan kursor mouse.</span>
+          </div>
+          <input type="checkbox" id="toggleInteractiveMouse" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">📌 Sticky Floating Mini Player on Scroll</span>
+            <span class="toggle-desc">Player video otomatis mengecil dan melayang di pojok layar saat Anda scroll ke kolom komentar.</span>
+          </div>
+          <input type="checkbox" id="toggleStickyMiniPlayer" class="apple-switch" />
+        </label>
+      </div>
+
+      <div class="tip-box" style="margin-top: 15px;">
+        <span class="tip-icon">⌨️</span>
+        <span><b>Shortcut Cepat:</b> <code>Shift + H</code> (HUD Island), <code>Shift + L</code> (Ganti Layout), <code>Shift + F</code> (Color Grade Filter), <code>Shift + G</code> (Ganti Preset), <code>Shift + A</code> (Toggle On/Off).</span>
+      </div>
+    </section>
+
+    <!-- SMART ROOM LIGHTING (WLED & PHILIPS HUE) -->
+    <section class="card smart-light-card">
+      <div class="card-title">
+        <span class="title-icon">💡</span>
+        <h2>Smart Room Light Bridge (WLED & Hue)</h2>
+        <span class="badge-tier" id="smartLightStatusBadge">STANDBY</span>
+      </div>
+      <p class="card-desc">Hubungkan ambient glow video YouTube langsung ke lampu kamar pintar Anda secara nirkabel:</p>
+      
+      <div class="smart-light-form">
+        <div class="form-row">
+          <label class="form-label">Tipe Perangkat:</label>
+          <select id="smartLightDriver" class="form-select">
+            <option value="wled">WLED (ESP32 / ESP8266 LED Strip)</option>
+            <option value="hue">Philips Hue Bridge</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Alamat IP Perangkat:</label>
+          <input type="text" id="smartLightHost" class="form-input" placeholder="contoh: 192.168.1.100" />
+        </div>
+
+        <div class="form-row" id="hueKeyRow" style="display: none;">
+          <label class="form-label">Philips Hue API Key:</label>
+          <input type="password" id="smartLightHueKey" class="form-input" placeholder="Hue Bridge API User / Key" />
+        </div>
+
+        <div class="hw-action-row" style="margin-top: 10px;">
+          <button type="button" class="btn btn-secondary" id="smartLightTestBtn">
+            ⚡ Uji Koneksi Lampu
+          </button>
+          <span class="auto-tune-status" id="smartLightStatusText"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- IN-PLAYER SETTINGS INFO -->
+    <section class="card">
+      <div class="card-title">
+        <span class="title-icon">🎛️</span>
+        <h2>Menu Pengaturan di Pemutar Video</h2>
+      </div>
+      <p class="card-desc">Atur tingkat Blur, Spread, Warna, dan Kecerahan langsung dari tombol di player YouTube:</p>
+      <div class="img-preview-container">
+        <img src="images/settings-moved-to.png" alt="Tombol Pengaturan di Player YouTube" />
+      </div>
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <span><b>Tips:</b> Jika tombol belum muncul di player, cukup muat ulang (*refresh* / tekan F5) halaman YouTube Anda.</span>
+      </div>
+    </section>
+
+    <!-- IMPORT / EXPORT -->
+    <section class="card">
+      <div class="card-title">
+        <span class="title-icon">💾</span>
+        <h2>Backup & Restore Pengaturan</h2>
+      </div>
+      <div id="importExportStatus" class="import-export-status" role="status" aria-live="polite"></div>
+      <div id="importExportStatusDetails" class="import-export-status-details" tabindex="0"></div>
+
+      <div class="storage-group">
+        <label class="group-label">File Komputer Lokal</label>
+        <div class="btn-row">
+          <button id="exportFileBtn" class="btn btn-secondary">📥 Export ke File (.json)</button>
+          <button id="importFileBtn" class="btn btn-secondary">📤 Import dari File</button>
+          <input hidden name="import-settings-file" type="file" accept=".json"/>
+        </div>
+      </div>
+
+      <div class="storage-group">
+        <label class="group-label">Sinkronisasi Cloud Akun Browser</label>
+        <div class="btn-row">
+          <button id="exportAccountBtn" class="btn btn-secondary">☁️ Simpan ke Cloud</button>
+          <button id="importAccountBtn" class="btn btn-secondary" disabled>🔄 Ambil dari Cloud</button>
+        </div>
+        <div id="importableAccountStatus" class="importable-account-status"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>YouTube Glow Studio • Crafted with ❤️ by <b>EduVis @kurniawansubuh</b></p>
+      <p class="footer-sub">100% Privacy Focused (Zero Telemetry) • macOS Sequoia Liquid Glass Edition</p>
+    </footer>
+  </main>
+
+  <script src="scripts/options.js"></script>
+</body>
+</html>

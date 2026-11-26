@@ -1,0 +1,113 @@
+# 🌟 YouTube Glow Studio
+
+<div align="center">
+
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-success?style=for-the-badge&logo=googlechrome&logoColor=white)
+![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)
+![macOS Sequoia Liquid Glass](https://img.shields.io/badge/Design-Liquid%20Glass-000000?style=for-the-badge&logo=apple&logoColor=white)
+![WebGL 2.0](https://img.shields.io/badge/Render-WebGL%202.0-990000?style=for-the-badge&logo=webgl&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+
+**The Ultimate Cinematic Ambilight Glow & Immersive Theater Studio for YouTube™**  
+*Liquid Glass Frosted UI • Multi-Zone Spatial Aura • Audio-Reactive Drop Shockwave • Starlight Particles • Anamorphic Lens Flare*
+
+</div>
+
+---
+
+## 📸 Screenshots Showcase
+
+<div align="center">
+
+### 🎬 Theater Mode with Seamless Transparent Glow
+<img src="./Screenshot%202026-11-27%20at%2002.37.03.jpg" alt="Theater Mode Glow" width="100%" />
+
+<br/><br/>
+
+### 📱 Full-Bleed Spatial Immersion & Playlist Sync
+<img src="./Screenshot%202026-11-27%20at%2002.37.16.jpg" alt="Spatial Glow Playlist" width="100%" />
+
+<br/><br/>
+
+### 🎛️ Liquid Glass HUD Floating Island (`Shift + H`) & Controls
+<img src="./Screenshot%202026-11-27%20at%2002.37.35.jpg" alt="Liquid Glass HUD" width="100%" />
+
+<br/><br/>
+
+### ☕ Cozy Warm & Custom Color Grade Video Filter
+<img src="./Screenshot%202026-11-27%20at%2002.37.49.jpg" alt="Warm Glow Aesthetic" width="100%" />
+
+</div>
+
+---
+
+## ✨ Fitur Unggulan (Next-Level Features)
+
+### 1. 🌈 Multi-Zone Spatial Aura 2.0
+- **True Perimeter Sampling:** Membagi video menjadi 4 zona independen (*Top, Right, Bottom, Left*) dengan sampling warna 60 FPS real-time.
+- **Top Masthead Seamless Blend:** Header YouTube menyatu secara transparan dengan pendaran cahaya tanpa border hitam kaku atau bar solid yang mengganggu.
+- **Seamless Video Switching:** Tidak ada lagi kedipan putih default saat berpindah video di playlist atau rekomendasi.
+
+### 2. 🎵 Multi-Band Audio-Reactive Beat & Kick Burst 2.0
+- **Drop Shockwave Transients:** Mendeteksi dentuman sub-bass dan kick drum secara presisi dengan algoritma spektral real-time.
+- **Dynamic Aura Expansion:** Cahaya glow berdenyut membesar saat drop musik dengan peluruhan pegas fisik (*spring physics decay*).
+
+### 3. 🌟 Cinematic Atmosphere Particles (Starlight Embers)
+- **Floating Particles Engine:** Kanvas ringan yang memancarkan ~36 butiran partikel pendar melayang di sekeliling video.
+- **Audio Pulse Sparkle:** Partikel bereaksi terhadap ritme musik, memancarkan kilau dan dorongan melayang saat bass menghentak.
+
+### 4. 🌌 Anamorphic Cinematic Lens Flare
+- **Hollywood Sci-Fi Flare:** Pendaran garis horizontal ultra-lebar gaya kamera bioskop anamorphic pada scene dengan highlight terang atau ledakan aksi.
+
+### 5. ⚡ Intelligent Eco-GPU Dynamic Scaler
+- **Smart Scene Throttle:** Otomatis menurunkan beban GPU ke 20–30 FPS pada frame video hening/statis (podcast, presentasi), dan seketika melonjak ke 60Hz+ saat gerakan aksi terdeteksi.
+
+### 6. 🎨 12+ One-Click Presets (On-the-Fly)
+- **Pergantian Seketika Tanpa Refresh:** *Cinema Ultra, Anime Pop, Retro Synthwave, Deep Space, Vivid Aurora, Vaporwave Dream, Matrix Overdrive, Blood Moon, Arctic Frost, Esports Arena, OLED Deep Night, dan Smooth Eco*.
+- **Live Broadcast Sync:** Terhubung langsung antara menu options dan seluruh tab YouTube secara *real-time*.
+
+### 7. 🎭 Custom Layout Overrides & 🎞️ Color Grade Filters
+- **Layout Overrides (`Shift + L`):** Standar YouTube, Netflix Cinema, Kodi 10ft Center, Apple TV+ Glass Edition, dan Zen Focus.
+- **Video Color Grade (`Shift + F`):** Normal, Classic Film Noir, Cyberpunk Vivid, dan Cozy Warm Amber.
+
+---
+
+## ⌨️ Shortcut Keyboard Cepat
+
+| Shortcut | Fungsi |
+| :--- | :--- |
+| **`Shift + H`** | Tampilkan / Sembunyikan **Floating Glass HUD Capsule** |
+| **`Shift + G`** | Ganti **Preset Warna** berikutnya secara cepat |
+| **`Shift + L`** | Ganti **Tata Letak Halaman (Layout)** (Netflix, Kodi, Apple TV, Zen, Standar) |
+| **`Shift + F`** | Ganti **Color Grade Video Filter** (Noir, Cyberpunk, Amber, Normal) |
+| **`Shift + A`** | Nyalakan / Matikan Efek Ambient Light Glow (**Toggle On/Off**) |
+
+---
+
+## 🚀 Panduan Instalasi
+
+1. **Clone repositori ini:**
+   ```bash
+   git clone https://github.com/subuh-kurniawan/YouTube-Glow-Studio.git
+   ```
+2. Buka browser Chromium (**Google Chrome / Edge / Brave / Opera / Arc**).
+3. Masuk ke halaman pengelolaan ekstensi: `chrome://extensions`.
+4. Aktifkan **Developer mode** di pojok kanan atas.
+5. Klik **Load unpacked** (Muat yang belum dibongkar), lalu pilih folder **`youtube-glow-studio`**.
+6. Buka [YouTube](https://www.youtube.com), putar video favorit Anda, dan nikmati pengalaman visual sinematik generasi terbaru!
+
+---
+
+## 🛠️ Build & Packaging
+
+Untuk membuat file zip rilis resmi Chrome Web Store:
+```bash
+chmod +x ./package-extension.sh
+./package-extension.sh
+```
+File rilis akan otomatis dikompilasi di folder `dist/youtube-glow-studio-v2.38.17.zip`.
+
+---
+
+## 📄 Lisensi
+Didistribusikan di bawah Lisensi **MIT**. Dibuat dengan ❤️ untuk seluruh pecinta estetika visual YouTube.

@@ -1,0 +1,21 @@
+===========================================================
+  YOUTUBE GLOW STUDIO (macOS Liquid Glass Edition)
+  Developed by: EduVis @kurniawansubuh
+===========================================================
+
+CARA PASANG DI GOOGLE CHROME / EDGE / BRAVE:
+
+1. Buka browser (Google Chrome, Microsoft Edge, atau Brave).
+2. Ketik pada address bar:
+   chrome://extensions  (untuk Chrome / Brave)
+   edge://extensions    (untuk Edge)
+3. Di pojok kanan atas, aktifkan tombol switch "Developer mode" (Mode Pengembang).
+4. Klik tombol "Load unpacked" (Muat yang belum dibongkar) di pojok kiri atas.
+5. Pilih folder "youtube-glow-studio" ini.
+6. Selesai! Buka YouTube dan nikmati ambient glow sinematik.
+
+SHORTCUT CEPAT:
+- Shift + H : Buka macOS Dynamic Island Floating HUD di video
+- Shift + G : Ganti Preset (Cinema, Cozy Amber, Anime Pop, Synthwave, dll)
+- Shift + A : On / Off Ambient Light seketika
+===========================================================
