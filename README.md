@@ -15,6 +15,26 @@
 
 ---
 
+<div align="center">
+
+### 🌌 *"Bukan Sekadar Menonton. Ini Pengalaman Bioskop Pribadi di Layar Anda."*
+
+</div>
+
+> ### 🎬 Mengapa Hanya Menonton Jika Anda Bisa Tenggelam di Dalamnya?
+>
+> **Pernahkah Anda menyadari bahwa layar monitor Anda bernilai jutaan rupiah, namun YouTube mengurung keindahannya di dalam kotak hitam sempit yang kaku dan membosankan?**
+>
+> Di era visual 4K dan HDR, pengalaman menonton tidak seharusnya dibatasi oleh bezel plastik dan ruang hampa hitam legam. **YouTube Glow Studio** hadir mendobrak batasan tersebut—melarutkan dinding pembatas layar monitor Anda dan menyulap setiap video menjadi kanvas cahaya ambien (*ambilight*) yang hidup dan mengalir bebas.
+>
+> Ditenagai oleh akselerasi perangkat keras **WebGL 2.0 60 FPS**, setiap frame video dipindai hingga ke tepi terjauh (*true perimeter sampling*), memancarkan aura warna berkedalaman tinggi yang menyatu secara mulus dengan header dan latar belakang ruangan Anda. Dentuman sub-bass musik Anda kini memiliki gelombang kejut visual (*audio-reactive shockwave*), puluhan partikel kosmik (*Starlight Embers*) beterbangan mengikuti alunan ritme, dan kilatan lensa anamorfik sinematik menghidupkan setiap scene aksi layaknya bioskop IMAX.
+>
+> Dipadukan dengan estetika premium **macOS Sequoia Liquid Glass UI** serta **20 preset gaya warna sinematik siap pakai**, YouTube Glow Studio memberikan lompatan visual paling dramatis yang pernah ada pada peramban web Anda.
+>
+> 🔥 **Sekali Anda menyalakan efek ini, Anda tidak akan pernah bisa kembali menonton YouTube dengan cara biasa.**
+
+---
+
 ## 📸 Screenshots & Video Demo Showcase
 
 <div align="center">
