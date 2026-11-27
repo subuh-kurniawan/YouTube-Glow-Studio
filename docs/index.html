@@ -347,6 +347,259 @@
       box-shadow: 0 2px 12px rgba(56, 189, 248, 0.4);
     }
 
+    /* Simulator Overlays & FX */
+    .sim-particles-canvas {
+      position: absolute;
+      inset: -50px;
+      width: calc(100% + 100px);
+      height: calc(100% + 100px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .sim-flare-overlay {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.2) 20%, rgba(255, 255, 255, 0.95) 50%, rgba(56, 189, 248, 0.2) 80%, transparent 100%);
+      box-shadow: 0 0 25px 6px rgba(56, 189, 248, 0.7);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 3;
+    }
+    .sim-flare-overlay.active {
+      opacity: 1;
+      animation: simFlareShimmer 4s ease-in-out infinite;
+    }
+    @keyframes simFlareShimmer {
+      0%, 100% { opacity: 0.85; transform: translateY(-50%) scaleY(1); }
+      50% { opacity: 1; transform: translateY(-50%) scaleY(1.4); }
+    }
+
+    .sim-scanlines-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%), radial-gradient(circle at center, transparent 65%, rgba(0, 0, 0, 0.7) 100%);
+      background-size: 100% 4px, 100% 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 4;
+    }
+    .sim-scanlines-overlay.active {
+      opacity: 1;
+    }
+
+    /* On-Screen Bezel Indicator */
+    .sim-bezel-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.88);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+    .sim-bezel-indicator.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .sim-bezel-indicator.strike span {
+      text-decoration: line-through;
+      color: #ef4444;
+    }
+
+    /* Playground Controls Console */
+    .sim-controls-panel {
+      margin-top: 24px;
+      padding: 24px 28px;
+      border-radius: 20px;
+      background: rgba(18, 20, 29, 0.85);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(20px);
+    }
+
+    .sim-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sim-preset-active-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sim-preset-active-icon {
+      font-size: 28px;
+    }
+    .sim-preset-active-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .sim-preset-active-desc {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .sim-master-toggle-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+    }
+    .sim-master-toggle-btn.is-off {
+      background: linear-gradient(135deg, #475569 0%, #334155 100%);
+      box-shadow: none;
+      color: #cbd5e1;
+    }
+
+    .sim-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sim-presets-scroller {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .sim-preset-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sim-preset-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+    .sim-preset-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25) 0%, rgba(255, 42, 109, 0.2) 100%);
+      border-color: #38bdf8;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+    }
+
+    .sim-fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .sim-fx-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sim-fx-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+    }
+    .sim-fx-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #38bdf8;
+    }
+    .sim-fx-status {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .sim-fx-btn.active .sim-fx-status {
+      background: #38bdf8;
+      color: #000;
+    }
+
+    .sim-sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sim-slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sim-slider-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+    .sim-slider-value {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    .sim-slider-input {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
     /* Features Grid */
     .section-title-wrap {
       text-align: center;
@@ -776,17 +1029,33 @@
       </div>
     </section>
 
-    <!-- Interactive Video Showcase Section -->
+    <!-- Interactive Video Showcase & Simulator Section -->
     <section class="video-showcase-section" id="demo">
       <div class="section-title-wrap">
-        <div class="section-subtitle">DEMONSTRASI LANGSUNG</div>
-        <h2 class="section-title">Lihat YouTube Glow Studio Beraksi</h2>
+        <div class="section-subtitle">LIVE EFFECT SIMULATOR & PLAYGROUND</div>
+        <h2 class="section-title">Studio Playground: Simulasikan Seluruh Efek</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">
+          Gunakan konsol di bawah atau tekan <b><kbd>Shift + A</kbd></b> di keyboard Anda untuk mencoba seluruh preset, partikel kosmik, dentuman bass, dan flare sinematik secara langsung!
+        </p>
       </div>
 
-      <div class="video-glow-stage">
+      <div class="video-glow-stage" id="simStage">
+        <!-- Multi-Zone WebGL Ambilight Aura -->
         <div class="video-glow-ambient" id="videoGlowAmbient"></div>
 
         <div class="video-inner-wrapper">
+          <!-- Atmosphere Particles Canvas Overlay -->
+          <canvas id="simParticles" class="sim-particles-canvas"></canvas>
+
+          <!-- Anamorphic Lens Flare Overlay -->
+          <div id="simFlare" class="sim-flare-overlay active"></div>
+
+          <!-- CRT Retro Scanlines Overlay -->
+          <div id="simScanlines" class="sim-scanlines-overlay"></div>
+
+          <!-- Interactive On-Screen Bezel Indicator -->
+          <div id="simBezel" class="sim-bezel-indicator"><span id="simBezelKey">A</span></div>
+
           <video id="demoVideo" controls autoplay loop muted playsinline poster="./assets/Screenshot 2026-11-27 at 02.37.03.jpg">
             <source src="https://github.com/subuh-kurniawan/YouTube-Glow-Studio/raw/main/CleanShot%202026-11-26%20at%2019.56.26.mp4" type="video/mp4" />
             <source src="../CleanShot 2026-11-26 at 19.56.26.mp4" type="video/mp4" />
@@ -794,17 +1063,79 @@
           </video>
         </div>
 
-        <div class="video-control-banner">
-          <div class="video-tagline">
-            <span>🎬</span> <b>CleanShot 2026-11-26 at 19.56.26.mp4</b> — Demo real-time WebGL glow & slider tuning di YouTube.
+        <!-- Playground Controls Console -->
+        <div class="sim-controls-panel">
+          <!-- Panel Header & Master Toggle -->
+          <div class="sim-panel-header">
+            <div class="sim-preset-active-info">
+              <span id="simActiveIcon" class="sim-preset-active-icon">🎬</span>
+              <div>
+                <div id="simActiveName" class="sim-preset-active-name">Cinema Ultra</div>
+                <div id="simActiveTagline" class="sim-preset-active-desc">Aura cyan sinematik berkedalaman tinggi & bloom lembut</div>
+              </div>
+            </div>
+
+            <button type="button" id="simMasterToggle" class="sim-master-toggle-btn" onclick="simToggleMaster()">
+              <span id="simMasterDot">●</span> <span id="simMasterText">GLOW AKTIF (Shift + A)</span>
+            </button>
           </div>
 
-          <div class="preset-pill-group">
-            <span style="font-size: 11px; color: var(--text-muted); margin-right: 4px;">UBAH AURA:</span>
-            <button type="button" class="preset-pill active" onclick="switchGlow('cinema')">🎬 Cinema</button>
-            <button type="button" class="preset-pill" onclick="switchGlow('appletv')">🍎 Apple TV</button>
-            <button type="button" class="preset-pill" onclick="switchGlow('cyberpunk')">⚡ Cyberpunk</button>
-            <button type="button" class="preset-pill" onclick="switchGlow('cozy')">☕ Cozy Warm</button>
+          <!-- 20 Style Presets Bar -->
+          <div class="sim-section-label">🎨 PILIH PRESET WARNA (20 PRESET RESMI):</div>
+          <div class="sim-presets-scroller" id="simPresetsList">
+            <!-- Rendered dynamically by script -->
+          </div>
+
+          <!-- Special FX Toggles -->
+          <div class="sim-section-label">✨ EFEK KHUSUS & ATMOSFER SINEMATIK:</div>
+          <div class="sim-fx-grid">
+            <button type="button" id="fxParticlesBtn" class="sim-fx-btn active" onclick="simToggleFX('particles')">
+              <span>🌟 Starlight Embers</span>
+              <span class="sim-fx-status">ON</span>
+            </button>
+            <button type="button" id="fxShockwaveBtn" class="sim-fx-btn active" onclick="simToggleFX('shockwave')">
+              <span>⚡ Audio Shockwave</span>
+              <span class="sim-fx-status">ON</span>
+            </button>
+            <button type="button" id="fxFlareBtn" class="sim-fx-btn active" onclick="simToggleFX('flare')">
+              <span>🌌 Anamorphic Flare</span>
+              <span class="sim-fx-status">ON</span>
+            </button>
+            <button type="button" id="fxScanlinesBtn" class="sim-fx-btn" onclick="simToggleFX('scanlines')">
+              <span>📺 CRT Scanlines</span>
+              <span class="sim-fx-status">OFF</span>
+            </button>
+          </div>
+
+          <!-- Video Filter Grade Selector -->
+          <div class="sim-section-label">🎞️ COLOR GRADE VIDEO FILTER (Shift + F):</div>
+          <div class="sim-presets-scroller" style="margin-bottom: 20px;">
+            <button type="button" class="sim-preset-btn active" onclick="simSetColorFilter('normal', this)">Original</button>
+            <button type="button" class="sim-preset-btn" onclick="simSetColorFilter('noir', this)">🕵️ Film Noir B&W</button>
+            <button type="button" class="sim-preset-btn" onclick="simSetColorFilter('cyberpunk', this)">⚡ Cyberpunk Vivid</button>
+            <button type="button" class="sim-preset-btn" onclick="simSetColorFilter('amber', this)">☕ Cozy Warm Amber</button>
+            <button type="button" class="sim-preset-btn" onclick="simSetColorFilter('matrix', this)">🦠 Matrix Terminal</button>
+          </div>
+
+          <!-- Live Real-Time Tuning Sliders -->
+          <div class="sim-section-label">🎚️ TUNING REAL-TIME (SLIDERS):</div>
+          <div class="sim-sliders-grid">
+            <div class="sim-slider-wrap">
+              <div class="sim-slider-label"><span>Pendaran / Spread</span><span id="valSpread" class="sim-slider-value">34px</span></div>
+              <input type="range" min="10" max="90" value="34" class="sim-slider-input" oninput="simUpdateSlider('spread', this.value)" />
+            </div>
+            <div class="sim-slider-wrap">
+              <div class="sim-slider-label"><span>Difusi / Blur</span><span id="valBlur" class="sim-slider-value">65px</span></div>
+              <input type="range" min="15" max="130" value="65" class="sim-slider-input" oninput="simUpdateSlider('blur', this.value)" />
+            </div>
+            <div class="sim-slider-wrap">
+              <div class="sim-slider-label"><span>Saturasi / Vibrance</span><span id="valSaturation" class="sim-slider-value">120%</span></div>
+              <input type="range" min="30" max="200" value="120" class="sim-slider-input" oninput="simUpdateSlider('saturation', this.value)" />
+            </div>
+            <div class="sim-slider-wrap">
+              <div class="sim-slider-label"><span>Luminansi / Kecerahan</span><span id="valBrightness" class="sim-slider-value">100%</span></div>
+              <input type="range" min="50" max="150" value="100" class="sim-slider-input" oninput="simUpdateSlider('brightness', this.value)" />
+            </div>
           </div>
         </div>
       </div>
@@ -997,29 +1328,321 @@
   </footer>
 
   <script>
-    // Interactive Glow Aura Color Changer
-    const glowMap = {
-      cinema: 'radial-gradient(circle at center, rgba(56, 189, 248, 0.5) 0%, rgba(236, 72, 153, 0.4) 40%, rgba(245, 158, 11, 0.25) 75%, transparent 100%)',
-      appletv: 'radial-gradient(circle at center, rgba(14, 165, 233, 0.45) 0%, rgba(99, 102, 241, 0.35) 45%, rgba(168, 85, 247, 0.2) 80%, transparent 100%)',
-      cyberpunk: 'radial-gradient(circle at center, rgba(236, 72, 153, 0.6) 0%, rgba(56, 189, 248, 0.5) 45%, rgba(139, 92, 246, 0.3) 80%, transparent 100%)',
-      cozy: 'radial-gradient(circle at center, rgba(245, 158, 11, 0.55) 0%, rgba(239, 68, 68, 0.35) 45%, rgba(180, 83, 9, 0.2) 80%, transparent 100%)'
+    // --- 20 OFFICIAL PRESETS DATABASE ---
+    const PRESETS = [
+      { id: 'cinema', name: 'Cinema Ultra', icon: '🎬', tagline: 'Aura cyan sinematik berkedalaman tinggi & bloom lembut', gradient: 'radial-gradient(circle at center, rgba(56, 189, 248, 0.6) 0%, rgba(236, 72, 153, 0.45) 40%, rgba(245, 158, 11, 0.25) 75%, transparent 100%)', spread: 35, blur: 65, saturation: 110, brightness: 100, contrast: 105, pColor: '#38bdf8' },
+      { id: 'neon', name: 'Cyberpunk Neon', icon: '⚡', tagline: 'Magenta & neon cyan elektrik kontras tinggi', gradient: 'radial-gradient(circle at center, rgba(6, 182, 212, 0.7) 0%, rgba(244, 63, 94, 0.6) 45%, rgba(139, 92, 246, 0.35) 80%, transparent 100%)', spread: 45, blur: 50, saturation: 155, brightness: 110, contrast: 130, pColor: '#06b6d4' },
+      { id: 'cozy', name: 'Cozy Amber', icon: '☕', tagline: 'Jingga hangat menenangkan & redup nyaman di mata', gradient: 'radial-gradient(circle at center, rgba(245, 158, 11, 0.65) 0%, rgba(217, 119, 6, 0.45) 45%, rgba(180, 83, 9, 0.25) 80%, transparent 100%)', spread: 28, blur: 75, saturation: 95, brightness: 92, contrast: 95, pColor: '#f59e0b' },
+      { id: 'anime', name: 'Anime Pop', icon: '🌸', tagline: 'Pink sakura cerah & ungu vibran warna-warni', gradient: 'radial-gradient(circle at center, rgba(236, 72, 153, 0.65) 0%, rgba(168, 85, 247, 0.5) 45%, rgba(56, 189, 248, 0.3) 80%, transparent 100%)', spread: 38, blur: 55, saturation: 145, brightness: 108, contrast: 110, pColor: '#ec4899' },
+      { id: 'space', name: 'Deep Space', icon: '🌌', tagline: 'Indigo kosmik & nebula biru misterius', gradient: 'radial-gradient(circle at center, rgba(99, 102, 241, 0.6) 0%, rgba(59, 130, 246, 0.4) 50%, rgba(15, 23, 42, 0.8) 85%, transparent 100%)', spread: 50, blur: 80, saturation: 125, brightness: 94, contrast: 118, pColor: '#6366f1' },
+      { id: 'synthwave', name: 'Retro Synthwave', icon: '📼', tagline: 'Gaya neon 80-an fuchsia ungu & cyan grid', gradient: 'radial-gradient(circle at center, rgba(217, 70, 239, 0.7) 0%, rgba(6, 182, 212, 0.5) 50%, rgba(112, 26, 117, 0.35) 85%, transparent 100%)', spread: 42, blur: 58, saturation: 150, brightness: 105, contrast: 125, pColor: '#d946ef' },
+      { id: 'esports', name: 'Esports Arena', icon: '🎮', tagline: 'Hijau emerald gaming & aksen cyan kompetitif', gradient: 'radial-gradient(circle at center, rgba(16, 185, 129, 0.65) 0%, rgba(14, 165, 233, 0.5) 50%, rgba(6, 78, 59, 0.3) 85%, transparent 100%)', spread: 36, blur: 60, saturation: 135, brightness: 104, contrast: 115, pColor: '#10b981' },
+      { id: 'oled', name: 'OLED Deep Night', icon: '🌙', tagline: 'Pendaran slate minimalis & hitam mutlak hemat daya', gradient: 'radial-gradient(circle at center, rgba(148, 163, 184, 0.35) 0%, rgba(30, 41, 59, 0.5) 55%, transparent 100%)', spread: 22, blur: 40, saturation: 60, brightness: 85, contrast: 135, pColor: '#94a3b8' },
+      { id: 'eco', name: 'Smooth Eco', icon: '🍃', tagline: 'Hijau daun sejuk dengan efisiensi energi tinggi', gradient: 'radial-gradient(circle at center, rgba(52, 211, 153, 0.5) 0%, rgba(5, 150, 105, 0.35) 55%, transparent 100%)', spread: 26, blur: 50, saturation: 90, brightness: 90, contrast: 100, pColor: '#34d399' },
+      { id: 'aurora', name: 'Vivid Aurora', icon: '🌈', tagline: 'Gelombang aurora borealis hijau, ungu & toska', gradient: 'radial-gradient(circle at center, rgba(16, 185, 129, 0.6) 0%, rgba(139, 92, 246, 0.45) 45%, rgba(14, 165, 233, 0.3) 80%, transparent 100%)', spread: 45, blur: 70, saturation: 140, brightness: 106, contrast: 112, pColor: '#10b981' },
+      { id: 'vaporwave', name: 'Vaporwave Dream', icon: '🔮', tagline: 'Estetika dreamy pastel merah muda & toska lofi', gradient: 'radial-gradient(circle at center, rgba(244, 114, 182, 0.65) 0%, rgba(192, 132, 252, 0.5) 45%, rgba(34, 211, 238, 0.3) 80%, transparent 100%)', spread: 40, blur: 65, saturation: 130, brightness: 102, contrast: 105, pColor: '#f472b6' },
+      { id: 'matrix', name: 'Matrix Overdrive', icon: '🦠', tagline: 'Pendaran hijau fosfor terminal cyberpunk', gradient: 'radial-gradient(circle at center, rgba(34, 197, 94, 0.75) 0%, rgba(21, 128, 61, 0.5) 50%, rgba(5, 46, 22, 0.4) 85%, transparent 100%)', spread: 35, blur: 45, saturation: 170, brightness: 108, contrast: 130, pColor: '#22c55e' },
+      { id: 'bloodmoon', name: 'Blood Moon', icon: '🩸', tagline: 'Merah crimson darah dramatis & bayangan pekat', gradient: 'radial-gradient(circle at center, rgba(239, 68, 68, 0.75) 0%, rgba(185, 28, 28, 0.5) 50%, rgba(69, 10, 10, 0.4) 85%, transparent 100%)', spread: 34, blur: 52, saturation: 175, brightness: 102, contrast: 128, pColor: '#ef4444' },
+      { id: 'frost', name: 'Arctic Frost', icon: '❄️', tagline: 'Ice blue kristal dingin sejuk & menenangkan', gradient: 'radial-gradient(circle at center, rgba(56, 189, 248, 0.65) 0%, rgba(2, 132, 199, 0.45) 45%, rgba(8, 47, 73, 0.3) 85%, transparent 100%)', spread: 32, blur: 60, saturation: 125, brightness: 115, contrast: 104, pColor: '#38bdf8' },
+      { id: 'imax', name: 'IMAX 70mm', icon: '🎞️', tagline: 'Skala film 70mm hangat, pendaran luas & tone bioskop', gradient: 'radial-gradient(circle at center, rgba(245, 158, 11, 0.65) 0%, rgba(217, 119, 6, 0.45) 45%, rgba(120, 53, 15, 0.35) 80%, transparent 100%)', spread: 55, blur: 85, saturation: 108, brightness: 106, contrast: 112, pColor: '#f59e0b' },
+      { id: 'solar', name: 'Solar Eclipse', icon: '☀️', tagline: 'Pancaran korona emas menyala, bloom terang & energi surya', gradient: 'radial-gradient(circle at center, rgba(253, 224, 71, 0.75) 0%, rgba(249, 115, 22, 0.55) 45%, rgba(154, 52, 18, 0.35) 80%, transparent 100%)', spread: 52, blur: 72, saturation: 142, brightness: 124, contrast: 126, pColor: '#fde047' },
+      { id: 'noir', name: 'Cyber Noir', icon: '🕵️', tagline: 'Kontras chiaroscuro pekat, monokrom perak & halo tajam', gradient: 'radial-gradient(circle at center, rgba(203, 213, 225, 0.55) 0%, rgba(71, 85, 105, 0.45) 45%, rgba(15, 23, 42, 0.8) 85%, transparent 100%)', spread: 24, blur: 38, saturation: 48, brightness: 86, contrast: 158, pColor: '#cbd5e1' },
+      { id: 'emerald', name: 'Emerald Forest', icon: '🌲', tagline: 'Hijau zamrud mistis, kabut organik & nuansa hutan magis', gradient: 'radial-gradient(circle at center, rgba(52, 211, 153, 0.65) 0%, rgba(5, 150, 105, 0.45) 45%, rgba(6, 78, 59, 0.35) 85%, transparent 100%)', spread: 42, blur: 75, saturation: 128, brightness: 102, contrast: 108, pColor: '#34d399' },
+      { id: 'amethyst', name: 'Royal Amethyst', icon: '👑', tagline: 'Ungu royal velvet mewah, bayangan dalam & pendaran pekat', gradient: 'radial-gradient(circle at center, rgba(192, 132, 252, 0.65) 0%, rgba(126, 34, 206, 0.5) 45%, rgba(59, 7, 100, 0.35) 85%, transparent 100%)', spread: 40, blur: 68, saturation: 132, brightness: 96, contrast: 124, pColor: '#c084fc' },
+      { id: 'lofi', name: 'Lo-Fi Sunset', icon: '🌇', tagline: 'Golden hour hangat, kontras lembut & aura santai film analog', gradient: 'radial-gradient(circle at center, rgba(251, 146, 60, 0.65) 0%, rgba(244, 114, 182, 0.45) 45%, rgba(107, 33, 168, 0.3) 85%, transparent 100%)', spread: 46, blur: 82, saturation: 106, brightness: 98, contrast: 88, pColor: '#fb923c' }
+    ];
+
+    // --- STATE MACHINE ---
+    const simState = {
+      isMasterOn: true,
+      activePreset: PRESETS[0],
+      spread: 35,
+      blur: 65,
+      saturation: 110,
+      brightness: 100,
+      contrast: 105,
+      fx: {
+        particles: true,
+        shockwave: true,
+        flare: true,
+        scanlines: false
+      },
+      videoFilter: 'normal'
     };
 
-    function switchGlow(preset) {
+    // --- RENDER 20 PRESET BUTTONS ---
+    function initSimPresetList() {
+      const container = document.getElementById('simPresetsList');
+      if (!container) return;
+      container.innerHTML = '';
+
+      PRESETS.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `sim-preset-btn ${idx === 0 ? 'active' : ''}`;
+        btn.setAttribute('data-id', p.id);
+        btn.innerHTML = `<span>${p.icon}</span> <span>${p.name}</span>`;
+        btn.onclick = () => simSelectPreset(p.id, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    // --- PRESET SELECTION ---
+    function simSelectPreset(id, btnElement) {
+      const p = PRESETS.find(item => item.id === id);
+      if (!p) return;
+      simState.activePreset = p;
+
+      // Update active button
+      document.querySelectorAll('.sim-preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      // Update descriptions
+      document.getElementById('simActiveIcon').textContent = p.icon;
+      document.getElementById('simActiveName').textContent = p.name;
+      document.getElementById('simActiveTagline').textContent = p.tagline;
+
+      // Apply preset slider defaults
+      simState.spread = p.spread;
+      simState.blur = p.blur;
+      simState.saturation = p.saturation;
+      simState.brightness = p.brightness;
+      simState.contrast = p.contrast;
+
+      // Update slider inputs UI
+      document.querySelector('input[oninput*="spread"]').value = p.spread;
+      document.getElementById('valSpread').textContent = p.spread + 'px';
+      document.querySelector('input[oninput*="blur"]').value = p.blur;
+      document.getElementById('valBlur').textContent = p.blur + 'px';
+      document.querySelector('input[oninput*="saturation"]').value = p.saturation;
+      document.getElementById('valSaturation').textContent = p.saturation + '%';
+      document.querySelector('input[oninput*="brightness"]').value = p.brightness;
+      document.getElementById('valBrightness').textContent = p.brightness + '%';
+
+      simApplyVisuals();
+    }
+
+    // --- APPLY VISUALS TO STAGE ---
+    function simApplyVisuals() {
       const ambient = document.getElementById('videoGlowAmbient');
       const aurora = document.getElementById('ambientAurora');
-      const pills = document.querySelectorAll('.preset-pill');
+      const video = document.getElementById('demoVideo');
 
-      pills.forEach(p => p.classList.remove('active'));
-      event.target.classList.add('active');
+      if (!ambient) return;
 
-      if (ambient && glowMap[preset]) {
-        ambient.style.background = glowMap[preset];
+      if (!simState.isMasterOn) {
+        ambient.style.opacity = '0';
+        if (aurora) aurora.style.opacity = '0.15';
+        if (video) video.style.filter = 'none';
+        return;
       }
-      if (aurora && glowMap[preset]) {
-        aurora.style.background = glowMap[preset];
+
+      ambient.style.opacity = '0.9';
+      ambient.style.background = simState.activePreset.gradient;
+      ambient.style.filter = `blur(${simState.blur}px)`;
+      ambient.style.transform = `scale(${1 + simState.spread / 240})`;
+
+      if (aurora) {
+        aurora.style.opacity = '0.85';
+        aurora.style.background = simState.activePreset.gradient;
+      }
+
+      // Compute Video Filter
+      if (video) {
+        let baseFilter = `brightness(${simState.brightness}%) contrast(${simState.contrast}%) saturate(${simState.saturation}%)`;
+        if (simState.videoFilter === 'noir') {
+          baseFilter += ' grayscale(100%) contrast(140%)';
+        } else if (simState.videoFilter === 'cyberpunk') {
+          baseFilter += ' hue-rotate(320deg) saturate(180%)';
+        } else if (simState.videoFilter === 'amber') {
+          baseFilter += ' sepia(45%) hue-rotate(345deg)';
+        } else if (simState.videoFilter === 'matrix') {
+          baseFilter += ' hue-rotate(85deg) saturate(160%)';
+        }
+        video.style.filter = baseFilter;
       }
     }
+
+    // --- SLIDERS HANDLER ---
+    function simUpdateSlider(key, val) {
+      val = parseInt(val, 10);
+      simState[key] = val;
+      const displayElem = document.getElementById('val' + key.charAt(0).toUpperCase() + key.slice(1));
+      if (displayElem) {
+        displayElem.textContent = val + (key === 'spread' || key === 'blur' ? 'px' : '%');
+      }
+      simApplyVisuals();
+    }
+
+    // --- SPECIAL FX TOGGLE ---
+    function simToggleFX(fxName) {
+      simState.fx[fxName] = !simState.fx[fxName];
+      const btn = document.getElementById('fx' + fxName.charAt(0).toUpperCase() + fxName.slice(1) + 'Btn');
+      if (btn) {
+        btn.classList.toggle('active', simState.fx[fxName]);
+        btn.querySelector('.sim-fx-status').textContent = simState.fx[fxName] ? 'ON' : 'OFF';
+      }
+
+      if (fxName === 'flare') {
+        const flare = document.getElementById('simFlare');
+        if (flare) flare.classList.toggle('active', simState.fx.flare);
+      } else if (fxName === 'scanlines') {
+        const scan = document.getElementById('simScanlines');
+        if (scan) scan.classList.toggle('active', simState.fx.scanlines);
+      }
+    }
+
+    // --- COLOR FILTER SELECTION ---
+    function simSetColorFilter(filterName, btnElem) {
+      simState.videoFilter = filterName;
+      document.querySelectorAll('button[onclick*="simSetColorFilter"]').forEach(b => b.classList.remove('active'));
+      if (btnElem) btnElem.classList.add('active');
+      simApplyVisuals();
+    }
+
+    // --- MASTER TOGGLE & SHIFT + A ---
+    function simToggleMaster(forcedState) {
+      simState.isMasterOn = forcedState !== undefined ? forcedState : !simState.isMasterOn;
+      const btn = document.getElementById('simMasterToggle');
+      const dot = document.getElementById('simMasterDot');
+      const text = document.getElementById('simMasterText');
+
+      if (btn) btn.classList.toggle('is-off', !simState.isMasterOn);
+      if (dot) dot.textContent = simState.isMasterOn ? '●' : '○';
+      if (text) text.textContent = simState.isMasterOn ? 'GLOW AKTIF (Shift + A)' : 'GLOW MATI (Shift + A)';
+
+      // Trigger On-Screen Bezel Indicator
+      simShowBezel('A', !simState.isMasterOn);
+
+      simApplyVisuals();
+    }
+
+    // --- ON-SCREEN BEZEL INDICATOR ---
+    let bezelTimeout;
+    function simShowBezel(text, isStrike) {
+      const bezel = document.getElementById('simBezel');
+      const keySpan = document.getElementById('simBezelKey');
+      if (!bezel || !keySpan) return;
+
+      keySpan.textContent = text;
+      bezel.classList.toggle('strike', isStrike);
+      bezel.classList.add('show');
+
+      if (bezelTimeout) clearTimeout(bezelTimeout);
+      bezelTimeout = setTimeout(() => {
+        bezel.classList.remove('show');
+      }, 700);
+    }
+
+    // --- KEYBOARD SHORTCUTS LISTENER ---
+    window.addEventListener('keydown', function(e) {
+      if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        const k = (e.key ? e.key.toUpperCase() : '') || (e.code === 'KeyA' ? 'A' : '');
+        if (k === 'A' || e.code === 'KeyA') {
+          e.preventDefault();
+          simToggleMaster();
+        } else if (k === 'G' || e.code === 'KeyG') {
+          e.preventDefault();
+          // Cycle to next preset
+          const currentIdx = PRESETS.findIndex(p => p.id === simState.activePreset.id);
+          const nextIdx = (currentIdx + 1) % PRESETS.length;
+          const btns = document.querySelectorAll('.sim-preset-btn');
+          simSelectPreset(PRESETS[nextIdx].id, btns[nextIdx]);
+        }
+      }
+    }, true);
+
+    // --- AUDIO-REACTIVE BASS PULSE SIMULATION ---
+    let pulseInterval = setInterval(() => {
+      if (!simState.isMasterOn || !simState.fx.shockwave) return;
+      const stage = document.getElementById('simStage');
+      if (!stage) return;
+
+      stage.style.transition = 'transform 0.08s cubic-bezier(0.1, 0.9, 0.2, 1)';
+      stage.style.transform = 'scale(1.025)';
+      kickImpulse = 1.0;
+
+      setTimeout(() => {
+        stage.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+        stage.style.transform = 'scale(1)';
+      }, 90);
+    }, 620);
+
+    // --- ATMOSPHERE PARTICLES ENGINE (STARLIGHT EMBERS) ---
+    const canvas = document.getElementById('simParticles');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let particles = [];
+    let kickImpulse = 0;
+
+    function resizeParticlesCanvas() {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = 38;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * (canvas ? canvas.width : 800),
+          y: Math.random() * (canvas ? canvas.height : 500),
+          radius: 1.2 + Math.random() * 2.8,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -0.2 - Math.random() * 0.4,
+          life: Math.random() * 100,
+          maxLife: 80 + Math.random() * 120,
+          pulseSpeed: 0.02 + Math.random() * 0.03,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function renderParticles() {
+      requestAnimationFrame(renderParticles);
+      if (!ctx || !canvas || !simState.isMasterOn || !simState.fx.particles) {
+        if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      kickImpulse *= 0.92;
+      const color = simState.activePreset.pColor || '#38bdf8';
+
+      particles.forEach(p => {
+        p.life++;
+        p.phase += p.pulseSpeed;
+        p.x += p.vx + Math.sin(p.phase) * 0.35;
+        p.y += p.vy - kickImpulse * 1.4;
+
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        const alpha = Math.max(0, Math.sin((p.life / p.maxLife) * Math.PI)) * 0.85;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = p.radius * 4;
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    // --- INITIALIZE ON LOAD ---
+    window.addEventListener('DOMContentLoaded', () => {
+      initSimPresetList();
+      resizeParticlesCanvas();
+      initParticles();
+      renderParticles();
+      simApplyVisuals();
+      window.addEventListener('resize', resizeParticlesCanvas);
+    });
   </script>
 </body>
 </html>
