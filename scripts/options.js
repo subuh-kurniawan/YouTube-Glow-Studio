@@ -1489,6 +1489,105 @@ Click on the questionmark for more and updated information about these artifacts
         frameBlending: true,
         debanding: true
       }
+    },
+    imax: {
+      id: 'imax',
+      name: 'IMAX 70mm',
+      icon: '🎞️',
+      tagline: 'Skala layar raksasa 70mm, tone film hangat & auto-crop 21:9',
+      settings: {
+        blur2: 46,
+        spread: 34,
+        vibrance: 124,
+        contrast: 112,
+        brightness: 106,
+        saturation: 108,
+        frameBlending: true,
+        debanding: true,
+        detectHorizontalBarSizeEnabled: true
+      }
+    },
+    solar: {
+      id: 'solar',
+      name: 'Solar Eclipse',
+      icon: '☀️',
+      tagline: 'Pancaran korona emas menyala, bloom terang & energi surya',
+      settings: {
+        blur2: 34,
+        spread: 36,
+        vibrance: 162,
+        contrast: 126,
+        brightness: 124,
+        saturation: 142,
+        frameBlending: true,
+        debanding: true
+      }
+    },
+    noir: {
+      id: 'noir',
+      name: 'Cyber Noir',
+      icon: '🕵️',
+      tagline: 'Kontras chiaroscuro pekat, saturasi rendah & atmosfer misterius',
+      settings: {
+        blur2: 22,
+        spread: 18,
+        vibrance: 55,
+        contrast: 158,
+        brightness: 86,
+        saturation: 48,
+        frameBlending: false,
+        debanding: true,
+        framerateLimit: 0,
+        detectHorizontalBarSizeEnabled: true
+      }
+    },
+    emerald: {
+      id: 'emerald',
+      name: 'Emerald Forest',
+      icon: '🌲',
+      tagline: 'Hijau zamrud mistis, blur lembut organik & nuansa hutan magis',
+      settings: {
+        blur2: 42,
+        spread: 29,
+        vibrance: 138,
+        contrast: 108,
+        brightness: 102,
+        saturation: 128,
+        frameBlending: true,
+        debanding: true
+      }
+    },
+    amethyst: {
+      id: 'amethyst',
+      name: 'Royal Amethyst',
+      icon: '👑',
+      tagline: 'Ungu royal velvet mewah, bayangan dalam & pendaran elegan',
+      settings: {
+        blur2: 40,
+        spread: 27,
+        vibrance: 142,
+        contrast: 124,
+        brightness: 96,
+        saturation: 132,
+        frameBlending: true,
+        debanding: true
+      }
+    },
+    lofi: {
+      id: 'lofi',
+      name: 'Lo-Fi Sunset',
+      icon: '🌇',
+      tagline: 'Golden hour hangat, kontras lembut & aura santai kafe senja',
+      settings: {
+        blur2: 48,
+        spread: 31,
+        vibrance: 114,
+        contrast: 88,
+        brightness: 98,
+        saturation: 106,
+        frameBlending: true,
+        debanding: true
+      }
     }
   };
 
@@ -1975,6 +2074,11 @@ Click on the questionmark for more and updated information about these artifacts
       gradient: 'radial-gradient(circle, #06b6d4 0%, #f43f5e 60%, transparent 100%)',
       screen: 'linear-gradient(135deg, #083344 0%, #4c0519 50%, #020617 100%)'
     },
+    neon: {
+      badge: '⚡ Cyberpunk Neon',
+      gradient: 'radial-gradient(circle, #06b6d4 0%, #f43f5e 60%, transparent 100%)',
+      screen: 'linear-gradient(135deg, #083344 0%, #4c0519 50%, #020617 100%)'
+    },
     space: {
       badge: '🌌 Deep Space',
       gradient: 'radial-gradient(circle, #6366f1 0%, #3b82f6 60%, transparent 100%)',
@@ -2024,6 +2128,41 @@ Click on the questionmark for more and updated information about these artifacts
       badge: '❄️ Arctic Frost',
       gradient: 'radial-gradient(circle, #38bdf8 0%, #0284c7 45%, #082f49 85%, transparent 100%)',
       screen: 'linear-gradient(135deg, #082f49 0%, #0369a1 50%, #0c4a6e 100%)'
+    },
+    imax: {
+      badge: '🎞️ IMAX 70mm',
+      gradient: 'radial-gradient(circle, #f59e0b 0%, #d97706 45%, #78350f 80%, transparent 100%)',
+      screen: 'linear-gradient(135deg, #271506 0%, #78350f 50%, #0c0a09 100%)'
+    },
+    solar: {
+      badge: '☀️ Solar Eclipse',
+      gradient: 'radial-gradient(circle, #fde047 0%, #f97316 45%, #9a3412 80%, transparent 100%)',
+      screen: 'linear-gradient(135deg, #431407 0%, #c2410c 45%, #09090b 100%)'
+    },
+    noir: {
+      badge: '🕵️ Cyber Noir',
+      gradient: 'radial-gradient(circle, #cbd5e1 0%, #475569 45%, #0f172a 85%, transparent 100%)',
+      screen: 'linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #000000 100%)'
+    },
+    emerald: {
+      badge: '🌲 Emerald Forest',
+      gradient: 'radial-gradient(circle, #34d399 0%, #059669 45%, #064e3b 85%, transparent 100%)',
+      screen: 'linear-gradient(135deg, #022c22 0%, #065f46 50%, #042f2e 100%)'
+    },
+    amethyst: {
+      badge: '👑 Royal Amethyst',
+      gradient: 'radial-gradient(circle, #c084fc 0%, #7e22ce 45%, #3b0764 85%, transparent 100%)',
+      screen: 'linear-gradient(135deg, #2e1065 0%, #581c87 50%, #09090b 100%)'
+    },
+    lofi: {
+      badge: '🌇 Lo-Fi Sunset',
+      gradient: 'radial-gradient(circle, #fb923c 0%, #f472b6 45%, #6b21a8 85%, transparent 100%)',
+      screen: 'linear-gradient(135deg, #7c2d12 0%, #831843 50%, #1e1b4b 100%)'
+    },
+    default: {
+      badge: '🎬 Cinema Ultra (Default)',
+      gradient: 'radial-gradient(circle, #38bdf8 0%, #818cf8 60%, transparent 100%)',
+      screen: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%)'
     }
   };
 
@@ -2059,8 +2198,8 @@ Click on the questionmark for more and updated information about these artifacts
         updates['setting-activePresetId'] = presetKey;
         await storage.set(updates);
         try {
-          if (typeof chrome !== 'undefined' && chrome.tabs && chrome.tabs.query) {
-            chrome.tabs.query({ url: '*://*.youtube.com/*' }, tabs => {
+          if (typeof chrome !== 'undefined' && chrome.tabs) {
+            chrome.tabs.query({}, tabs => {
               if (!tabs) return;
               for (const tab of tabs) {
                 chrome.tabs.sendMessage(tab.id, {
@@ -2070,6 +2209,13 @@ Click on the questionmark for more and updated information about these artifacts
                 }).catch(() => {});
               }
             });
+          }
+          if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+            chrome.runtime.sendMessage({
+              type: 'APPLY_PRESET_ON_THE_FLY',
+              presetId: presetKey,
+              settings: presetData
+            }).catch(() => {});
           }
         } catch (e) {}
         for (const other of presetButtons) {
@@ -2343,6 +2489,50 @@ Click on the questionmark for more and updated information about these artifacts
         filterActiveBadge.textContent = FILTER_LABELS[filter] || 'OFF (NORMAL)';
       }
       await storage.set('setting-cinemaVideoFilter', filter);
+    });
+  });
+
+  // ==========================================
+  // YOUTUBE HOMEPAGE & GLOBAL LIQUID GLASS UI
+  // ==========================================
+  const toggleHomepageGlow = document.querySelector('#toggleHomepageGlow');
+  const homepageGlowBadge = document.querySelector('#homepageGlowBadge');
+  const auraButtons = document.querySelectorAll('.aura-tile-btn');
+
+  storage.get(['setting-homepageGlowEnabled', 'setting-homepageAuraStyle']).then(stored => {
+    const isEnabled = !stored || stored['setting-homepageGlowEnabled'] !== false;
+    const activeAura = (stored && stored['setting-homepageAuraStyle']) || 'aurora';
+    
+    if (toggleHomepageGlow) toggleHomepageGlow.checked = isEnabled;
+    if (homepageGlowBadge) {
+      homepageGlowBadge.textContent = isEnabled ? 'AKTIF' : 'NONAKTIF';
+      homepageGlowBadge.style.background = isEnabled ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)';
+      homepageGlowBadge.style.color = isEnabled ? '#34d399' : '#f87171';
+    }
+
+    auraButtons.forEach(btn => {
+      btn.classList.toggle('is-active', btn.dataset.aura === activeAura);
+    });
+  });
+
+  if (toggleHomepageGlow) {
+    toggleHomepageGlow.addEventListener('change', async () => {
+      const isEnabled = toggleHomepageGlow.checked;
+      if (homepageGlowBadge) {
+        homepageGlowBadge.textContent = isEnabled ? 'AKTIF' : 'NONAKTIF';
+        homepageGlowBadge.style.background = isEnabled ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)';
+        homepageGlowBadge.style.color = isEnabled ? '#34d399' : '#f87171';
+      }
+      await storage.set('setting-homepageGlowEnabled', isEnabled);
+    });
+  }
+
+  auraButtons.forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const aura = btn.dataset.aura || 'aurora';
+      auraButtons.forEach(other => other.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      await storage.set('setting-homepageAuraStyle', aura);
     });
   });
 

@@ -866,7 +866,8 @@ footer, .app-footer {
 }
 
 .layout-tile-btn,
-.filter-tile-btn {
+.filter-tile-btn,
+.aura-tile-btn {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -882,14 +883,16 @@ footer, .app-footer {
 }
 
 .layout-tile-btn:hover,
-.filter-tile-btn:hover {
+.filter-tile-btn:hover,
+.aura-tile-btn:hover {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.2);
   transform: translateY(-1px);
 }
 
 .layout-tile-btn.is-active,
-.filter-tile-btn.is-active {
+.filter-tile-btn.is-active,
+.aura-tile-btn.is-active {
   background: rgba(14, 165, 233, 0.14);
   border-color: #38bdf8;
   box-shadow: 0 0 16px rgba(14, 165, 233, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2);

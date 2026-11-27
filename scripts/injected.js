@@ -290,10 +290,11 @@
   });
   contentScript.addMessageListener('hide', function hide({
     toDark,
-    isWatchPage
+    isWatchPage,
+    force
   }) {
-    // If transitioning between videos on watch/live page, keep decorator and ambient state persistent
-    if (isWatchPage || location.pathname.startsWith('/watch') || location.pathname.startsWith('/live/')) {
+    // If transitioning between videos on watch/live page, keep decorator and ambient state persistent unless forced
+    if (!force && (isWatchPage || location.pathname.startsWith('/watch') || location.pathname.startsWith('/live/'))) {
       contentScript.postMessage('hide');
       return;
     }

@@ -34,6 +34,21 @@
 
 <br/><br/>
 
+### 🌐 Next-Gen Liquid Glass Homepage & Obsidian Aura Mesh UI
+<img src="./homepage-glow-studio.jpg" alt="YouTube Homepage Liquid Glass UI" width="100%" style="border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);" />
+
+<br/><br/>
+
+### 🎬 Real-time WebGL Video Ambilight Perimeter Glow
+<img src="./watch-ambientlight-glow.jpg" alt="Watch Page Ambient Light Glow" width="100%" style="border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);" />
+
+<br/><br/>
+
+### 🎨 20 One-Click Cinematic Presets (On-the-Fly Switcher)
+<img src="./presets-quick-menu.jpg" alt="20 One-Click Cinematic Presets" width="100%" style="border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);" />
+
+<br/><br/>
+
 ### 🎬 Theater Mode with Seamless Transparent Glow
 <img src="./Screenshot%202026-11-27%20at%2002.37.03.jpg" alt="Theater Mode Glow" width="100%" />
 
@@ -77,13 +92,19 @@
 ### 5. ⚡ Intelligent Eco-GPU Dynamic Scaler
 - **Smart Scene Throttle:** Otomatis menurunkan beban GPU ke 20–30 FPS pada frame video hening/statis (podcast, presentasi), dan seketika melonjak ke 60Hz+ saat gerakan aksi terdeteksi.
 
-### 6. 🎨 12+ One-Click Presets (On-the-Fly)
-- **Pergantian Seketika Tanpa Refresh:** *Cinema Ultra, Anime Pop, Retro Synthwave, Deep Space, Vivid Aurora, Vaporwave Dream, Matrix Overdrive, Blood Moon, Arctic Frost, Esports Arena, OLED Deep Night, dan Smooth Eco*.
-- **Live Broadcast Sync:** Terhubung langsung antara menu options dan seluruh tab YouTube secara *real-time*.
+### 6. 🎨 20 One-Click Cinematic Presets (On-the-Fly)
+- **Pergantian Seketika Tanpa Refresh:** *Cinema Ultra, Anime Pop, Retro Synthwave, Deep Space, Vivid Aurora, Vaporwave Dream, Matrix Overdrive, Blood Moon, Arctic Frost, Esports Arena, OLED Deep Night, Smooth Eco, IMAX 70mm, Solar Eclipse, Cyber Noir, Emerald Forest, Royal Amethyst, dan Lo-Fi Sunset*.
+- **Live Broadcast Sync:** Terhubung langsung multi-channel antara popup options, player HUD capsule, dan seluruh tab YouTube secara *real-time*.
 
 ### 7. 🎭 Custom Layout Overrides & 🎞️ Color Grade Filters
 - **Layout Overrides (`Shift + L`):** Standar YouTube, Netflix Cinema, Kodi 10ft Center, Apple TV+ Glass Edition, dan Zen Focus.
 - **Video Color Grade (`Shift + F`):** Normal, Classic Film Noir, Cyberpunk Vivid, dan Cozy Warm Amber.
+
+### 8. 🌐 Next-Gen Homepage & Platform Liquid Glass UI
+- **Ambient Halo Feed Cards:** Setiap kartu video di beranda YouTube mendapatkan kontur kaca rounded 16px, efek hover elevasi `translateY(-5px)`, pendaran halo ambient sinematik, dan micro-zoom halus.
+- **Liquid Glass Frosted Masthead:** Bilah navigasi atas transparan dengan backdrop blur 24px saturasi 180%, search pill berpendar neon halus saat fokus, dan tombol voice search reaktif.
+- **Backdrop Ambient Aurora Mesh:** Latar belakang YouTube tidak lagi flat hitam polos, melainkan diselimuti gradien aura mesh dinamis (Obsidian Aurora, Cyberpunk Neon, Deep Space Navy, dan Sunset Amber).
+- **Floating Frosted Sidebar:** Laci navigasi samping bergaya akrilik halus dengan penanda menu aktif beraksen neon glow.
 
 ---
 

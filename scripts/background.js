@@ -203,27 +203,28 @@
 
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg && msg.type === 'TEST_SMART_LIGHT') {
-      const testFrame = {
-        zoneColors: {
-          top: [56, 189, 248],
-          right: [168, 85, 247],
-          bottom: [236, 72, 153],
-          left: [16, 185, 129]
-        },
-        brightness: 200
-      };
-      smartLightBridge.loadConfig().then(async () => {
+      (async () => {
         try {
-          if (smartLightBridge.config.driver === 'wled') {
+          await smartLightBridge.loadConfig();
+          const testFrame = {
+            zoneColors: {
+              top: [56, 189, 248],
+              right: [168, 85, 247],
+              bottom: [236, 72, 153],
+              left: [16, 185, 129]
+            },
+            brightness: 200
+          };
+          if (smartLightBridge.config && smartLightBridge.config.driver === 'wled') {
             await smartLightBridge.pushWLED(testFrame);
-          } else {
+          } else if (smartLightBridge.config) {
             await smartLightBridge.pushHue(testFrame);
           }
           sendResponse({ success: true, message: 'Koneksi berhasil! Lampu pintar merespons.' });
         } catch (e) {
           sendResponse({ success: false, message: e.message || 'Gagal menghubungi perangkat' });
         }
-      });
+      })();
       return true; // async sendResponse
     }
   });

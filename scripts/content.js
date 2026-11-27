@@ -553,6 +553,18 @@ Reload the webpage to reload the extension.`);
       setResourceWarning(url);
     }
   };
+  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
+    chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+      if (msg && msg.type === 'APPLY_PRESET_ON_THE_FLY') {
+        if (window.ambientlight && window.ambientlight.settings) {
+          window.ambientlight.settings.applyPreset(msg.presetId);
+        }
+        document.dispatchEvent(new CustomEvent('ytal-apply-preset', { detail: msg }));
+        sendResponse({ success: true });
+      }
+    });
+  }
+
   wrapErrorHandler(async function loadContentScript() {
     var _chrome2, _chrome2$runtime, _chrome3, _chrome3$runtime, _chrome4, _chrome4$runtime;
     const version = getVersion();
@@ -565,40 +577,70 @@ Reload the webpage to reload the extension.`);
     }
     storage.addListener(function storageListener(changes) {
       var _changes$crashOptions;
+      if (changes['setting-homepageGlowEnabled'] !== undefined) {
+        const isEnabled = changes['setting-homepageGlowEnabled'].newValue !== false;
+        if (isEnabled) {
+          document.documentElement.setAttribute('data-glow-studio-active', 'true');
+          document.documentElement.setAttribute('dark', 'true');
+        } else {
+          document.documentElement.removeAttribute('data-glow-studio-active');
+        }
+      }
+      if (changes['setting-homepageAuraStyle'] && changes['setting-homepageAuraStyle'].newValue) {
+        document.documentElement.setAttribute('data-glow-studio-aura', changes['setting-homepageAuraStyle'].newValue);
+      }
       if (!((_changes$crashOptions = changes.crashOptions) !== null && _changes$crashOptions !== void 0 && _changes$crashOptions.newValue)) return;
       changes.crashOptions.newValue;
     });
     await waitForHtmlElement();
+    try {
+      const stored = await storage.get(['setting-homepageGlowEnabled', 'setting-homepageAuraStyle']);
+      const enabled = !stored || stored['setting-homepageGlowEnabled'] !== false;
+      const aura = (stored && stored['setting-homepageAuraStyle']) || 'aurora';
+      if (enabled) {
+        document.documentElement.setAttribute('data-glow-studio-active', 'true');
+        document.documentElement.setAttribute('data-glow-studio-aura', aura);
+        document.documentElement.setAttribute('dark', 'true');
+      }
+    } catch {
+      document.documentElement.setAttribute('data-glow-studio-active', 'true');
+      document.documentElement.setAttribute('data-glow-studio-aura', 'aurora');
+      document.documentElement.setAttribute('dark', 'true');
+    }
     await waitForHeadElement();
     if (!((_chrome2 = chrome) !== null && _chrome2 !== void 0 && (_chrome2$runtime = _chrome2.runtime) !== null && _chrome2$runtime !== void 0 && _chrome2$runtime.id)) {
       setResourceWarning();
       return;
     }
-    let loaded = await new Promise(resolve => {
-      let url;
-      try {
-        url = chrome.runtime.getURL('styles/content.css');
-      } catch {
-        setResourceWarning();
-        resolve(false);
-        return;
-      }
-      if (document.head.querySelector(`link[href="${url}"]`)) {
-        resolve(true);
-        return;
-      }
-      const style = document.createElement('link');
-      style.href = url;
-      style.rel = 'stylesheet';
-      style.addEventListener('error', async function injectStyleOnError(event) {
-        await captureResourceLoadingException(style.href, event);
-        resolve(false);
-      }.bind(this));
-      style.addEventListener('load', function injectStyleOnLoad() {
-        resolve(true);
-      }.bind(this));
-      document.head.appendChild(style);
-    });
+    const isEmbed = location.pathname.startsWith('/embed/');
+    let loaded = true;
+    if (isEmbed) {
+      loaded = await new Promise(resolve => {
+        let url;
+        try {
+          url = chrome.runtime.getURL('styles/content.css');
+        } catch {
+          setResourceWarning();
+          resolve(false);
+          return;
+        }
+        if (document.head.querySelector(`link[href="${url}"]`)) {
+          resolve(true);
+          return;
+        }
+        const style = document.createElement('link');
+        style.href = url;
+        style.rel = 'stylesheet';
+        style.addEventListener('error', async function injectStyleOnError(event) {
+          await captureResourceLoadingException(style.href, event);
+          resolve(false);
+        }.bind(this));
+        style.addEventListener('load', function injectStyleOnLoad() {
+          resolve(true);
+        }.bind(this));
+        document.head.appendChild(style);
+      });
+    }
     if (!((_chrome3 = chrome) !== null && _chrome3 !== void 0 && (_chrome3$runtime = _chrome3.runtime) !== null && _chrome3$runtime !== void 0 && _chrome3$runtime.id)) {
       setResourceWarning();
       return;

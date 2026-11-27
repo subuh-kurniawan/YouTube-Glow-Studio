@@ -4321,4 +4321,497 @@ html[data-ambientlight-enabled] #search-form.ytd-searchbox:focus-within {
   box-shadow: 0 0 16px rgba(var(--ytpa-adaptive-rgb, 56, 189, 248), 0.45) !important;
 }
 
+/* ==========================================================================
+   🌟 YOUTUBE GLOW STUDIO: NEXT-GEN HOMEPAGE & GLOBAL LIQUID GLASS UI
+   ========================================================================== */
+
+/* --- 1. Global Color Tokens & Dark Theme Enforcement --- */
+html[data-glow-studio-active],
+html[dark][data-glow-studio-active] {
+  color-scheme: dark !important;
+
+  /* YouTube Native CSS Variable Overrides to guarantee crystal-clear white/slate text */
+  --yt-spec-text-primary: #f8fafc !important;
+  --yt-spec-text-secondary: #94a3b8 !important;
+  --yt-spec-text-disabled: #64748b !important;
+  --yt-spec-call-to-action: #38bdf8 !important;
+  --yt-spec-icon-active-other: #f8fafc !important;
+  --yt-spec-icon-inactive: #94a3b8 !important;
+  --yt-spec-wordmark-text: #f8fafc !important;
+  --ytd-searchbox-text-color: #f8fafc !important;
+  --yt-spec-base-background: #08090d !important;
+  --yt-spec-raised-background: rgba(18, 20, 29, 0.75) !important;
+  --yt-spec-menu-background: #0f111a !important;
+  --yt-spec-static-brand-white: #ffffff !important;
+  --yt-spec-badge-chip-background: rgba(255, 255, 255, 0.08) !important;
+  --yt-spec-additive-background: rgba(255, 255, 255, 0.06) !important;
+
+  /* Glow Studio Custom Tokens */
+  --ygs-bg-obsidian: #08090d;
+  --ygs-surface-glass: rgba(18, 20, 29, 0.75);
+  --ygs-surface-card: rgba(255, 255, 255, 0.025);
+  --ygs-surface-card-hover: rgba(255, 255, 255, 0.05);
+  --ygs-border-subtle: rgba(255, 255, 255, 0.08);
+  --ygs-border-glow: rgba(255, 42, 109, 0.4);
+  --ygs-border-glow-cyan: rgba(0, 229, 255, 0.35);
+  --ygs-aura-glow-primary: rgba(255, 42, 109, 0.2);
+  --ygs-aura-glow-secondary: rgba(5, 217, 232, 0.15);
+  --ygs-aura-glow-tertiary: rgba(138, 43, 226, 0.12);
+  --ygs-text-main: #f8fafc;
+  --ygs-text-muted: #94a3b8;
+  --ygs-radius-card: 16px;
+  --ygs-radius-pill: 9999px;
+  --ygs-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ensure background color on html/body only when NOT in watch mode (preserves watch page ambilight) */
+html[data-glow-studio-active]:not([data-ambientlight-enabled]) {
+  background-color: var(--ygs-bg-obsidian) !important;
+}
+
+/* --- Theme Variations for Homepage Ambient Aura Mesh --- */
+html[data-glow-studio-active][data-glow-studio-aura="cyberpunk"],
+html[dark][data-glow-studio-active][data-glow-studio-aura="cyberpunk"] {
+  --ygs-border-glow: rgba(0, 240, 255, 0.5);
+  --ygs-aura-glow-primary: rgba(0, 240, 255, 0.22);
+  --ygs-aura-glow-secondary: rgba(255, 0, 85, 0.18);
+  --ygs-aura-glow-tertiary: rgba(254, 231, 21, 0.08);
+}
+
+html[data-glow-studio-active][data-glow-studio-aura="deepspace"],
+html[dark][data-glow-studio-active][data-glow-studio-aura="deepspace"] {
+  --ygs-border-glow: rgba(59, 130, 246, 0.5);
+  --ygs-aura-glow-primary: rgba(30, 58, 138, 0.28);
+  --ygs-aura-glow-secondary: rgba(99, 102, 241, 0.18);
+  --ygs-aura-glow-tertiary: rgba(14, 165, 233, 0.12);
+}
+
+html[data-glow-studio-active][data-glow-studio-aura="amber"],
+html[dark][data-glow-studio-active][data-glow-studio-aura="amber"] {
+  --ygs-border-glow: rgba(245, 158, 11, 0.5);
+  --ygs-aura-glow-primary: rgba(217, 119, 6, 0.22);
+  --ygs-aura-glow-secondary: rgba(239, 68, 68, 0.15);
+  --ygs-aura-glow-tertiary: rgba(251, 191, 36, 0.1);
+}
+
+/* Ambient Aurora Mesh Latar Belakang YouTube Homepage (HANYA saat bukan watch page agar ambilight video tetap 100% utuh) */
+html[data-glow-studio-active]:not([data-ambientlight-enabled]) body,
+html[data-glow-studio-active]:not([data-ambientlight-enabled]) ytd-app,
+html[data-glow-studio-active]:not([data-ambientlight-enabled]) #content.ytd-app,
+html[data-glow-studio-active]:not([data-ambientlight-enabled]) #page-manager.ytd-app {
+  background-color: var(--ygs-bg-obsidian) !important;
+  background-image: 
+    radial-gradient(at 10% 15%, var(--ygs-aura-glow-primary) 0px, transparent 48%),
+    radial-gradient(at 90% 25%, var(--ygs-aura-glow-secondary) 0px, transparent 42%),
+    radial-gradient(at 50% 85%, var(--ygs-aura-glow-tertiary) 0px, transparent 52%) !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+/* --- 2. Frosted Liquid Glass Masthead & Top Navigation (Home / Browse / Search) --- */
+html[data-glow-studio-active]:not([data-ambientlight-enabled]) #masthead-container.ytd-app {
+  background: transparent !important;
+  border-bottom: 1px solid var(--ygs-border-subtle) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35) !important;
+  transition: all 0.3s var(--ygs-ease-spring) !important;
+}
+
+html[data-glow-studio-active]:not([data-ambientlight-enabled]) ytd-masthead,
+html[data-glow-studio-active]:not([data-ambientlight-enabled]) #background.ytd-masthead {
+  background: var(--ygs-surface-glass) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+}
+
+/* Search Box Berpendar Modern */
+html[data-glow-studio-active] ytd-searchbox #container.ytd-searchbox,
+html[data-glow-studio-active] .ytSearchboxComponentInputBox {
+  background-color: rgba(10, 12, 18, 0.65) !important;
+  border: 1px solid var(--ygs-border-subtle) !important;
+  border-radius: var(--ygs-radius-pill) 0 0 var(--ygs-radius-pill) !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+  transition: all 0.25s ease !important;
+}
+
+html[data-glow-studio-active] ytd-searchbox #container.ytd-searchbox:focus-within,
+html[data-glow-studio-active] .ytSearchboxComponentInputBox:focus-within {
+  border-color: rgba(255, 75, 120, 0.7) !important;
+  box-shadow: 0 0 18px rgba(255, 75, 120, 0.4), inset 0 1px 3px rgba(0,0,0,0.3) !important;
+}
+
+/* Search Box Inputs Explicit Crisp White Text */
+html[data-glow-studio-active] :is(
+  input#search,
+  #search-input input,
+  .ytSearchboxComponentInput,
+  .ytSearchboxComponentInputBox input,
+  ytd-searchbox input,
+  yt-searchbox input
+) {
+  color: #f8fafc !important;
+  caret-color: #38bdf8 !important;
+}
+
+html[data-glow-studio-active] :is(
+  input#search,
+  #search-input input,
+  .ytSearchboxComponentInput,
+  .ytSearchboxComponentInputBox input,
+  ytd-searchbox input,
+  yt-searchbox input
+)::placeholder {
+  color: #64748b !important;
+}
+
+/* --- Crystal-Clear Text Styling Across All YouTube Pages --- */
+
+/* 1. Video Titles (Home Feed, Search, Channel, and Sidebar) */
+html[data-glow-studio-active] :is(
+  #video-title,
+  #video-title-link,
+  ytd-rich-item-renderer h3,
+  ytd-rich-grid-media h3,
+  ytd-video-renderer h3,
+  ytd-grid-video-renderer h3,
+  ytd-compact-video-renderer h3,
+  yt-lockup-view-model h3,
+  yt-lockup-metadata-view-model h3,
+  .yt-lockup-metadata-view-model__title,
+  .yt-lockup-metadata-view-model-wiz__title,
+  .yt-lockup-view-model__title,
+  ytd-rich-item-renderer #video-title,
+  ytd-video-renderer #video-title,
+  ytd-grid-video-renderer #video-title,
+  ytd-compact-video-renderer #video-title,
+  .yt-core-attributed-string
+) {
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+/* 2. Channel Names & Meta Line */
+html[data-glow-studio-active] :is(
+  ytd-channel-name,
+  #channel-name,
+  #channel-name yt-formatted-string,
+  #channel-name a,
+  #text.ytd-channel-name,
+  #metadata-line,
+  #metadata-line span,
+  #metadata-line yt-formatted-string,
+  .yt-lockup-metadata-view-model__metadata,
+  .yt-lockup-metadata-view-model-wiz__metadata,
+  ytd-video-meta-block #channel-name,
+  ytd-video-meta-block #metadata-line,
+  ytd-video-meta-block span,
+  #owner-sub-count,
+  #info-strings yt-formatted-string
+) {
+  color: #94a3b8 !important;
+}
+
+/* 3. Filter Chips Text */
+html[data-glow-studio-active] yt-chip-cloud-chip-renderer :is(
+  yt-formatted-string,
+  #text,
+  .ytChipShapeChip,
+  .yt-chip-shape-chip,
+  span
+) {
+  color: #e2e8f0 !important;
+}
+
+html[data-glow-studio-active] yt-chip-cloud-chip-renderer:is([selected], [aria-selected="true"]) :is(
+  yt-formatted-string,
+  #text,
+  .ytChipShapeChip,
+  .ytChipShapeActive,
+  .yt-chip-shape-chip,
+  span
+) {
+  color: #ffffff !important;
+}
+
+/* 4. Sidebar / Guide Navigation Text & Icons */
+html[data-glow-studio-active] ytd-guide-entry-renderer :is(
+  yt-formatted-string,
+  .title,
+  #endpoint,
+  span,
+  a
+) {
+  color: #e2e8f0 !important;
+}
+
+html[data-glow-studio-active] ytd-guide-entry-renderer:is([active], [is-active], :has([aria-current="page"])) :is(
+  yt-formatted-string,
+  .title,
+  #endpoint,
+  span,
+  a
+) {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html[data-glow-studio-active] ytd-guide-section-renderer #guide-section-title {
+  color: #94a3b8 !important;
+}
+
+html[data-glow-studio-active] ytd-guide-entry-renderer yt-icon {
+  color: #cbd5e1 !important;
+}
+
+/* 5. Top Bar Icons & Buttons */
+html[data-glow-studio-active] :is(
+  #voice-search-button yt-icon,
+  #search-icon-legacy yt-icon,
+  .ytSearchboxComponentSearchButton yt-icon,
+  ytd-topbar-menu-button-renderer yt-icon,
+  ytd-notification-topbar-button-renderer yt-icon
+) {
+  color: #f1f5f9 !important;
+}
+
+html[data-glow-studio-active] #search-icon-legacy.ytd-searchbox,
+html[data-glow-studio-active] .ytSearchboxComponentSearchButton {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--ygs-border-subtle) !important;
+  border-left: none !important;
+  border-radius: 0 var(--ygs-radius-pill) var(--ygs-radius-pill) 0 !important;
+  transition: background-color 0.2s ease !important;
+}
+
+html[data-glow-studio-active] #search-icon-legacy.ytd-searchbox:hover,
+html[data-glow-studio-active] .ytSearchboxComponentSearchButton:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Voice Search Button Pulse */
+html[data-glow-studio-active] #voice-search-button.ytd-masthead {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--ygs-border-subtle) !important;
+  border-radius: 50% !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html[data-glow-studio-active] #voice-search-button.ytd-masthead:hover {
+  background: rgba(255, 51, 102, 0.18) !important;
+  border-color: rgba(255, 51, 102, 0.45) !important;
+  box-shadow: 0 0 14px rgba(255, 51, 102, 0.35) !important;
+  transform: scale(1.05);
+}
+
+/* --- 3. Filter Chips Bar (Category Pills) --- */
+html[data-glow-studio-active] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+html[data-glow-studio-active] yt-chip-cloud-renderer {
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+html[data-glow-studio-active] yt-chip-cloud-chip-renderer {
+  margin: 6px 4px !important;
+}
+
+html[data-glow-studio-active] yt-chip-cloud-chip-renderer #chip-container,
+html[data-glow-studio-active] tp-yt-paper-chip {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--ygs-border-subtle) !important;
+  border-radius: 12px !important;
+  color: var(--ygs-text-muted) !important;
+  font-weight: 500 !important;
+  backdrop-filter: blur(12px) !important;
+  transition: all 0.25s var(--ygs-ease-spring) !important;
+}
+
+html[data-glow-studio-active] yt-chip-cloud-chip-renderer #chip-container:hover,
+html[data-glow-studio-active] tp-yt-paper-chip:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--ygs-text-main) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-1px);
+}
+
+html[data-glow-studio-active] yt-chip-cloud-chip-renderer[selected] #chip-container,
+html[data-glow-studio-active] tp-yt-paper-chip[selected] {
+  background: linear-gradient(135deg, #ff2a6d 0%, #9b51e0 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 18px rgba(255, 42, 109, 0.45) !important;
+}
+
+/* --- 4. Ambient Halo Feed Cards (YouTube Homepage Grid) --- */
+html[data-glow-studio-active] ytd-rich-grid-renderer {
+  padding-top: 14px !important;
+}
+
+html[data-glow-studio-active] ytd-rich-item-renderer {
+  margin-bottom: 24px !important;
+}
+
+/* Glassmorphism Card Frame */
+html[data-glow-studio-active] ytd-rich-item-renderer #content.ytd-rich-item-renderer,
+html[data-glow-studio-active] ytd-video-renderer #dismissible,
+html[data-glow-studio-active] ytd-grid-video-renderer #dismissible {
+  background: var(--ygs-surface-card);
+  border: 1px solid var(--ygs-border-subtle);
+  border-radius: var(--ygs-radius-card);
+  padding: 10px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s var(--ygs-ease-spring),
+              box-shadow 0.3s var(--ygs-ease-spring),
+              border-color 0.3s ease,
+              background 0.3s ease;
+}
+
+/* Hover Elevation & Pendaran Cahaya Halo Sinematik */
+html[data-glow-studio-active] ytd-rich-item-renderer:hover #content.ytd-rich-item-renderer,
+html[data-glow-studio-active] ytd-video-renderer:hover #dismissible,
+html[data-glow-studio-active] ytd-grid-video-renderer:hover #dismissible {
+  will-change: transform;
+  transform: translateY(-5px);
+  background: var(--ygs-surface-card-hover);
+  border-color: var(--ygs-border-glow);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5),
+              0 0 25px var(--ygs-aura-glow-primary),
+              0 0 50px rgba(155, 81, 224, 0.12);
+}
+
+/* Rounded Thumbnails & Smooth Micro-Zoom */
+html[data-glow-studio-active] ytd-thumbnail,
+html[data-glow-studio-active] ytd-thumbnail #thumbnail,
+html[data-glow-studio-active] .yt-thumbnail-view-model__image,
+html[data-glow-studio-active] yt-img-shadow.ytd-thumbnail {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+html[data-glow-studio-active] ytd-thumbnail img {
+  transition: transform 0.45s var(--ygs-ease-spring) !important;
+}
+
+html[data-glow-studio-active] ytd-rich-item-renderer:hover ytd-thumbnail img,
+html[data-glow-studio-active] ytd-video-renderer:hover ytd-thumbnail img {
+  transform: scale(1.035);
+}
+
+/* Durasi Video Pill Badge */
+html[data-glow-studio-active] ytd-thumbnail-overlay-time-status-renderer {
+  border-radius: 6px !important;
+  backdrop-filter: blur(8px) !important;
+  background-color: rgba(0, 0, 0, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* --- 5. Floating Glass Sidebar & Drawer Guide --- */
+html[data-glow-studio-active] #guide-inner-content.ytd-app,
+html[data-glow-studio-active] ytd-guide-renderer,
+html[data-glow-studio-active] ytd-mini-guide-renderer {
+  background-color: var(--ygs-surface-glass) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-right: 1px solid var(--ygs-border-subtle) !important;
+}
+
+html[data-glow-studio-active] ytd-guide-entry-renderer {
+  border-radius: 12px !important;
+  margin: 3px 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+html[data-glow-studio-active] ytd-guide-entry-renderer:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  transform: translateX(2px);
+}
+
+html[data-glow-studio-active] ytd-guide-entry-renderer[active] {
+  background: linear-gradient(90deg, rgba(255, 42, 109, 0.16), rgba(155, 81, 224, 0.1)) !important;
+  border-left: 3px solid #ff2a6d !important;
+}
+
+html[data-glow-studio-active] ytd-guide-entry-renderer[active] yt-icon {
+  color: #ff2a6d !important;
+  filter: drop-shadow(0 0 6px rgba(255, 42, 109, 0.6));
+}
+
+/* Micro-glow Logo & Mic */
+html[data-glow-studio-active] #masthead-container ytd-topbar-logo-renderer #logo-icon,
+html[data-glow-studio-active] #masthead-container ytd-logo yt-icon.ytd-logo {
+  filter: drop-shadow(0 0 8px rgba(255, 45, 85, 0.3)) !important;
+  transition: filter 0.25s var(--ygs-ease-spring), transform 0.25s var(--ygs-ease-spring) !important;
+}
+
+html[data-glow-studio-active] #masthead-container ytd-topbar-logo-renderer:hover #logo-icon,
+html[data-glow-studio-active] #masthead-container ytd-topbar-logo-renderer:hover yt-icon.ytd-logo {
+  transform: scale(1.03) !important;
+  filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.45)) drop-shadow(0 0 6px rgba(255, 45, 85, 0.5)) !important;
+}
+
+/* Frosted Search Suggestions Dropdown */
+html[data-glow-studio-active] .ytSearchboxComponentSuggestionsContainer,
+html[data-glow-studio-active] .sbdd_b {
+  margin-top: 8px !important;
+  border-radius: 18px !important;
+  background: rgba(14, 17, 26, 0.88) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid var(--ygs-border-subtle) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 24px rgba(0, 229, 255, 0.12) !important;
+  overflow: hidden !important;
+}
+
+html[data-glow-studio-active] .ytSuggestionComponentSuggestion:hover,
+html[data-glow-studio-active] .ytSuggestionComponentSuggestion[aria-selected="true"],
+html[data-glow-studio-active] .sbsb_c:hover {
+  background: rgba(255, 42, 109, 0.12) !important;
+}
+
+/* Floating Mini-Guide Dock (Fits inside 72px gutter) */
+html[data-glow-studio-active] ytd-mini-guide-renderer {
+  left: 8px !important;
+  top: calc(var(--ytd-masthead-height, 56px) + 10px) !important;
+  width: 60px !important;
+  height: fit-content !important;
+  max-height: calc(100vh - var(--ytd-masthead-height, 56px) - 24px) !important;
+  padding: 6px 4px !important;
+  box-sizing: border-box !important;
+  border-radius: 20px !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 42, 109, 0.08) !important;
+  border: 1px solid var(--ygs-border-subtle) !important;
+}
+
+html[data-glow-studio-active] ytd-mini-guide-entry-renderer:is([is-active], [active], :has(a[aria-current="page"])) a#endpoint {
+  background: linear-gradient(135deg, rgba(255, 42, 109, 0.22) 0%, rgba(155, 81, 224, 0.18) 100%) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 42, 109, 0.45) !important;
+  box-shadow: 0 0 16px rgba(255, 42, 109, 0.25) !important;
+}
+
+/* Accessibility & Motion Preferences */
+html[data-glow-studio-active] :is(
+  ytd-rich-item-renderer,
+  yt-chip-cloud-chip-renderer,
+  ytd-guide-entry-renderer,
+  ytd-mini-guide-entry-renderer,
+  #voice-search-button
+):focus-visible {
+  outline: 2px solid rgba(255, 75, 120, 0.85) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-glow-studio-active] :is(
+    ytd-rich-item-renderer,
+    ytd-video-renderer,
+    ytd-grid-video-renderer,
+    yt-chip-cloud-chip-renderer,
+    ytd-guide-entry-renderer,
+    ytd-mini-guide-entry-renderer
+  ):hover {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
 

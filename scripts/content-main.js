@@ -2941,6 +2941,105 @@ Click on the questionmark for more and updated information about these artifacts
         frameBlending: true,
         debanding: true
       }
+    },
+    imax: {
+      id: 'imax',
+      name: 'IMAX 70mm',
+      icon: '🎞️',
+      tagline: 'Skala layar raksasa 70mm, tone film hangat & auto-crop 21:9',
+      settings: {
+        blur2: 46,
+        spread: 34,
+        vibrance: 124,
+        contrast: 112,
+        brightness: 106,
+        saturation: 108,
+        frameBlending: true,
+        debanding: true,
+        detectHorizontalBarSizeEnabled: true
+      }
+    },
+    solar: {
+      id: 'solar',
+      name: 'Solar Eclipse',
+      icon: '☀️',
+      tagline: 'Pancaran korona emas menyala, bloom terang & energi surya',
+      settings: {
+        blur2: 34,
+        spread: 36,
+        vibrance: 162,
+        contrast: 126,
+        brightness: 124,
+        saturation: 142,
+        frameBlending: true,
+        debanding: true
+      }
+    },
+    noir: {
+      id: 'noir',
+      name: 'Cyber Noir',
+      icon: '🕵️',
+      tagline: 'Kontras chiaroscuro pekat, saturasi rendah & atmosfer misterius',
+      settings: {
+        blur2: 22,
+        spread: 18,
+        vibrance: 55,
+        contrast: 158,
+        brightness: 86,
+        saturation: 48,
+        frameBlending: false,
+        debanding: true,
+        framerateLimit: 0,
+        detectHorizontalBarSizeEnabled: true
+      }
+    },
+    emerald: {
+      id: 'emerald',
+      name: 'Emerald Forest',
+      icon: '🌲',
+      tagline: 'Hijau zamrud mistis, blur lembut organik & nuansa hutan magis',
+      settings: {
+        blur2: 42,
+        spread: 29,
+        vibrance: 138,
+        contrast: 108,
+        brightness: 102,
+        saturation: 128,
+        frameBlending: true,
+        debanding: true
+      }
+    },
+    amethyst: {
+      id: 'amethyst',
+      name: 'Royal Amethyst',
+      icon: '👑',
+      tagline: 'Ungu royal velvet mewah, bayangan dalam & pendaran elegan',
+      settings: {
+        blur2: 40,
+        spread: 27,
+        vibrance: 142,
+        contrast: 124,
+        brightness: 96,
+        saturation: 132,
+        frameBlending: true,
+        debanding: true
+      }
+    },
+    lofi: {
+      id: 'lofi',
+      name: 'Lo-Fi Sunset',
+      icon: '🌇',
+      tagline: 'Golden hour hangat, kontras lembut & aura santai kafe senja',
+      settings: {
+        blur2: 48,
+        spread: 31,
+        vibrance: 114,
+        contrast: 88,
+        brightness: 98,
+        saturation: 106,
+        frameBlending: true,
+        debanding: true
+      }
     }
   };
   const PRESET_KEYS = Object.keys(PRESETS);
@@ -5728,8 +5827,15 @@ Click on the questionmark for more and updated information about these artifacts
       if (this.ambientlight) {
         this.ambientlight.sizesInvalidated = true;
         this.ambientlight.sizesChanged = true;
+        this.ambientlight.canvassesInvalidated = true;
         this.ambientlight.buffersCleared = true;
+        if (this.ambientlight.projector && this.ambientlight.projector.updateVibrance) {
+          try {
+            await this.ambientlight.projector.updateVibrance();
+          } catch (e) {}
+        }
         this.ambientlight.updateStyles();
+        await this.ambientlight.start();
         await this.ambientlight.optionalFrame(true);
       }
       this.updatePresetButtonsUI(presetId);
@@ -8891,7 +8997,6 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${ambientlightBudge
       };
       this.handleKeyDown = async e => {
         var _e$key4;
-        if (!this.isOnVideoPage) return;
         if (document.activeElement) {
           const el = document.activeElement;
           const tag = el.tagName;
@@ -8902,11 +9007,14 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${ambientlightBudge
         }
         if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
           var _e$key, _e$key2, _e$key3;
-          if (((_e$key = e.key) === null || _e$key === void 0 ? void 0 : _e$key.toUpperCase()) === 'A') {
+          const k = ((_e$key = e.key) === null || _e$key === void 0 ? void 0 : _e$key.toUpperCase()) || '';
+          if (k === 'A' || e.code === 'KeyA') {
             e.preventDefault();
+            e.stopPropagation();
             await this.toggleEnabled();
             return;
           }
+          if (!this.isOnVideoPage) return;
           if (((_e$key2 = e.key) === null || _e$key2 === void 0 ? void 0 : _e$key2.toUpperCase()) === 'G') {
             var _this$settings$hudCap;
             e.preventDefault();
@@ -9782,6 +9890,7 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
         await this.updateSizes();
       }.bind(this), false);
       on(document, 'keydown', this.handleKeyDown);
+      window.addEventListener('keydown', this.handleKeyDown, true);
       if (this.topElem) {
         this.topElemObserver = new IntersectionObserver(wrapErrorHandler(async entries => {
           let atTop = true;
@@ -10942,27 +11051,40 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
       if (!initial) {
         this.settings.set('enabled', true, true);
       }
+      document.documentElement.toggleAttribute('data-ambientlight-enabled', true);
+      document.documentElement.toggleAttribute('data-glow-studio-active', true);
+      if (this.elem) this.elem.style.display = '';
+      if (this.containerElem) this.containerElem.style.display = '';
       await this.start(initial);
+      await this.optionalFrame(true);
     }
     async disable() {
       if (this.pendingStart) return;
       this.settings.set('enabled', false, true);
+      document.documentElement.toggleAttribute('data-ambientlight-enabled', false);
+      document.documentElement.toggleAttribute('data-glow-studio-active', false);
+      if (this.elem) this.elem.style.display = 'none';
+      if (this.containerElem) this.containerElem.style.display = 'none';
       this.updateKeywordsToPreventTheaterScaling();
-      await this.hide();
+      await this.hide(true);
+      if (this.projector && this.projector.clearRect) {
+        this.projector.clearRect();
+      }
     }
-    async hide() {
+    async hide(force = false) {
       var _this$chromiumBugVide5, _this$videoOverlay, _this$videoOverlay$el, _this$videoDebandingE;
-      if (this.isHidden) return;
+      if (this.isHidden && !force) return;
       this.isHidden = true;
       if ((_this$chromiumBugVide5 = this.chromiumBugVideoJitterWorkaround) !== null && _this$chromiumBugVide5 !== void 0 && _this$chromiumBugVide5.update) this.chromiumBugVideoJitterWorkaround.update();
       const onWatch = isWatchPageUrl();
       const toDark = onWatch ? true : this.theming.shouldBeDarkTheme(false);
       await injectedScript.postAndReceiveMessage('hide', {
         toDark,
-        isWatchPage: onWatch,
+        isWatchPage: force ? false : onWatch,
+        force,
         ytdAppElemBackground: onWatch ? '#000' : (toDark ? '#000' : '#fff')
       });
-      if (!onWatch) {
+      if (!onWatch || force) {
         await this.theming.updateTheme();
       }
       if (this.isVrVideo) this.disposeVR();
@@ -10981,6 +11103,10 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
     async show() {
       if (!this.isHidden) return;
       this.isHidden = false;
+      document.documentElement.toggleAttribute('data-ambientlight-enabled', true);
+      document.documentElement.toggleAttribute('data-glow-studio-active', true);
+      if (this.elem) this.elem.style.display = '';
+      if (this.containerElem) this.containerElem.style.display = '';
       const toDark = this.theming.shouldBeDarkTheme(true);
       await injectedScript.postAndReceiveMessage('show', {
         toDark,
@@ -11103,6 +11229,12 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
         }
       });
     }
+    document.addEventListener('ytal-apply-preset', e => {
+      const detail = e.detail;
+      if (detail && detail.presetId && window.ambientlight && window.ambientlight.settings) {
+        window.ambientlight.settings.applyPreset(detail.presetId);
+      }
+    });
   })();
   let errorEvents;
   wrapErrorHandler(function initErrorEvents() {
@@ -11287,6 +11419,7 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
     if (!videoElem) return false;
     getWatchPageViewObserver().disconnect();
     document.documentElement.toggleAttribute('data-ambientlight-enabled', true);
+    document.documentElement.toggleAttribute('data-glow-studio-active', true);
     document.documentElement.toggleAttribute('dark', true);
     window.ambientlight.isOnVideoPage = true;
     if (window.ambientlight.videoElem !== videoElem) {
@@ -11299,6 +11432,7 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
     on(document, 'yt-navigate-start', function onYtNavigateStart() {
       if (isWatchPageUrl()) {
         document.documentElement.toggleAttribute('data-ambientlight-enabled', true);
+        document.documentElement.toggleAttribute('data-glow-studio-active', true);
         document.documentElement.toggleAttribute('dark', true);
       }
     }, undefined, true);
@@ -11306,6 +11440,7 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
       getWatchPageViewObserver().disconnect();
       if (isWatchPageUrl()) {
         document.documentElement.toggleAttribute('data-ambientlight-enabled', true);
+        document.documentElement.toggleAttribute('data-glow-studio-active', true);
         document.documentElement.toggleAttribute('dark', true);
         window.ambientlight.isOnVideoPage = true;
         const videoElem = document.querySelector(watchSelectors.map(selector => `ytd-app ${selector} video.html5-main-video`).join(', '));
