@@ -1683,6 +1683,13 @@ Another possible workaround could be to turn off the "Quality" > "WebGL renderer
     default: false,
     new: true
   }, {
+    name: 'videoBeatPulse',
+    label: '💓 Video Border Beat Pulse',
+    description: 'Border video berdenyut mengikuti hentakan beat audio',
+    type: 'checkbox',
+    default: false,
+    new: true
+  }, {
     name: 'nightShift',
     label: '🌙 Circadian Night Shift (Auto Warm)',
     description: 'Otomatis menghangatkan warna pada jam 20:00 - 06:00',
@@ -3586,7 +3593,7 @@ Click on the questionmark for more and updated information about these artifacts
       this.kickBurst = 0;
       this.lastPunch = 0;
       this.loop = () => {
-        if (!this.isEnabled) return;
+        if (!this.isEnabled && !this.videoBeatPulseEnabled) return;
         const now = performance.now();
         const dt = Math.max(1, now - this.lastTime);
         this.lastTime = now;
@@ -3612,7 +3619,7 @@ Click on the questionmark for more and updated information about these artifacts
           // Kick Transient Detection for Drop Shockwave 2.0
           const kickDelta = res.punch - (this.lastPunch || 0);
           this.lastPunch = res.punch;
-          if (res.punch > 0.50 && kickDelta > 0.12) {
+          if (this.isEnabled && res.punch > 0.50 && kickDelta > 0.12) {
             this.kickBurst = Math.min(1.0, this.kickBurst + res.punch * 0.75);
             atmosphereParticleEngine.triggerKick(res.punch);
           }
@@ -3626,7 +3633,7 @@ Click on the questionmark for more and updated information about these artifacts
           const zoneSides = 1.0 + res.punch * 0.20 + res.mid * 0.15;
           const zoneTop = 1.0 + res.mid * 0.20 + res.treble * 0.15;
 
-          if (this.projectorsElem) {
+          if (this.isEnabled && this.projectorsElem) {
             this.projectorsElem.style.setProperty('--ytpa-audio-scale', this.currentScale.toFixed(3));
             this.projectorsElem.style.setProperty('--ytpa-audio-brightness', this.currentBrightness.toFixed(3));
             this.projectorsElem.style.setProperty('--ytpa-kick-scale', targetKickScale.toFixed(3));
@@ -3639,14 +3646,21 @@ Click on the questionmark for more and updated information about these artifacts
             this.projectorsElem.style.setProperty('--ytpa-zone-top', zoneTop.toFixed(3));
           }
 
-          // Sample perimeter colors for smart lighting, HUD, Chrome UI, and Anamorphic Flare
-          const zoneColors = zoneColorSampler.sample(this.videoElem);
-          smartLightStreamer.stream(zoneColors, this.currentBrightness);
-          adaptiveChromeUI.update(zoneColors);
-          anamorphicFlareEngine.update(zoneColors, res.punch);
+          if (this.videoBeatPulseEnabled && this.videoPlayerElem) {
+            const pulse = Math.min(1, Math.max(0, res.punch * 1.25 + res.sustain * 0.35));
+            this.videoPlayerElem.style.setProperty('--ytpa-video-beat-pulse', pulse.toFixed(3));
+          }
 
-          if (this.hudCapsule && this.hudCapsule.isVisible) {
-            this.hudCapsule.updateVisualizer(res.punch, res.mid, res.treble);
+          if (this.isEnabled) {
+            // Sample perimeter colors for smart lighting, HUD, Chrome UI, and Anamorphic Flare
+            const zoneColors = zoneColorSampler.sample(this.videoElem);
+            smartLightStreamer.stream(zoneColors, this.currentBrightness);
+            adaptiveChromeUI.update(zoneColors);
+            anamorphicFlareEngine.update(zoneColors, res.punch);
+
+            if (this.hudCapsule && this.hudCapsule.isVisible) {
+              this.hudCapsule.updateVisualizer(res.punch, res.mid, res.treble);
+            }
           }
         } else {
           this.resetStyles();
@@ -3658,9 +3672,11 @@ Click on the questionmark for more and updated information about these artifacts
       this.source = null;
       this.dataArray = null;
       this.videoElem = null;
+      this.videoPlayerElem = null;
       this.projectorsElem = null;
       this.hudCapsule = null;
       this.isEnabled = false;
+      this.videoBeatPulseEnabled = false;
       this.rafId = null;
       this.currentScale = 1.0;
       this.currentBrightness = 1.0;
@@ -3672,11 +3688,31 @@ Click on the questionmark for more and updated information about these artifacts
     }
     attach(videoElem, projectorsElem) {
       this.videoElem = videoElem;
+      this.videoPlayerElem = videoElem.closest('.html5-video-player');
       this.projectorsElem = projectorsElem;
+      if (this.videoPlayerElem) {
+        this.videoPlayerElem.classList.toggle('ytpa-video-beat-pulse-active', this.videoBeatPulseEnabled);
+      }
     }
     setEnabled(enable) {
       this.isEnabled = !!enable;
-      if (this.isEnabled) {
+      if (!this.isEnabled && this.videoBeatPulseEnabled) {
+        this.resetStyles();
+      }
+      this.updateRunningState();
+    }
+    setVideoBeatPulseEnabled(enable) {
+      this.videoBeatPulseEnabled = !!enable;
+      if (this.videoPlayerElem) {
+        this.videoPlayerElem.classList.toggle('ytpa-video-beat-pulse-active', this.videoBeatPulseEnabled);
+        if (!this.videoBeatPulseEnabled) {
+          this.videoPlayerElem.style.setProperty('--ytpa-video-beat-pulse', '0');
+        }
+      }
+      this.updateRunningState();
+    }
+    updateRunningState() {
+      if (this.isEnabled || this.videoBeatPulseEnabled) {
         this.start();
       } else {
         this.stop();
@@ -3715,7 +3751,7 @@ Click on the questionmark for more and updated information about these artifacts
       }
     }
     start() {
-      if (!this.isEnabled) return;
+      if (!this.isEnabled && !this.videoBeatPulseEnabled || this.rafId) return;
       if (!this.initAudio()) {
         this.startFallbackLoop();
         return;
@@ -3749,23 +3785,30 @@ Click on the questionmark for more and updated information about these artifacts
       if (this.hudCapsule && this.hudCapsule.isVisible) {
         this.hudCapsule.updateVisualizer(0, 0, 0);
       }
+      if (this.videoPlayerElem) {
+        this.videoPlayerElem.style.setProperty('--ytpa-video-beat-pulse', '0');
+      }
     }
     startFallbackLoop() {
       const fallbackTick = time => {
-        if (!this.isEnabled) return;
+        if (!this.isEnabled && !this.videoBeatPulseEnabled) return;
         if (this.videoElem && !this.videoElem.paused) {
           const pulse = 1.0 + Math.sin(time / 200) * 0.035;
           const bright = 1.0 + Math.sin(time / 200) * 0.09;
           const normPulse = (Math.sin(time / 200) + 1) * 0.5;
           const normMid = (Math.cos(time / 280) + 1) * 0.5;
           const normTreble = (Math.sin(time / 140) + 1) * 0.5;
-          if (this.projectorsElem) {
+          if (this.isEnabled && this.projectorsElem) {
             this.projectorsElem.style.setProperty('--ytpa-audio-scale', pulse.toFixed(3));
             this.projectorsElem.style.setProperty('--ytpa-audio-brightness', bright.toFixed(3));
             this.projectorsElem.style.setProperty('--ytpa-audio-bass', normPulse.toFixed(3));
             this.projectorsElem.style.setProperty('--ytpa-audio-treble', normTreble.toFixed(3));
           }
-          if (this.hudCapsule && this.hudCapsule.isVisible) {
+          if (this.videoBeatPulseEnabled && this.videoPlayerElem) {
+            const beatPulse = (Math.sin(time / 200) + 1) * 0.5;
+            this.videoPlayerElem.style.setProperty('--ytpa-video-beat-pulse', beatPulse.toFixed(3));
+          }
+          if (this.isEnabled && this.hudCapsule && this.hudCapsule.isVisible) {
             this.hudCapsule.updateVisualizer(normPulse, normMid, normTreble);
           }
         }
@@ -3843,6 +3886,11 @@ Click on the questionmark for more and updated information about these artifacts
           <span class="ytpa-hud-slider-icon">✨</span>
           <input type="range" class="ytpa-hud-slider" min="20" max="180" step="1" value="100" />
         </div>
+
+        <div class="ytpa-hud-divider"></div>
+        <div class="ytpa-hud-section ytpa-hud-fullscreen-control">
+          <button type="button" class="ytpa-hud-toggle-btn ytpa-hud-fullscreen-btn" title="Masuk layar penuh browser" aria-label="Masuk layar penuh browser">⛶</button>
+        </div>
       </div>
     `;
       parentElem.appendChild(this.hudElem);
@@ -3866,6 +3914,17 @@ Click on the questionmark for more and updated information about these artifacts
       });
       this.hudElem.addEventListener('mouseleave', () => {
         this.scheduleHide(2000);
+      });
+      document.addEventListener('fullscreenchange', () => this.syncUI());
+      const fullscreenBtn = this.hudElem.querySelector('.ytpa-hud-fullscreen-btn');
+      fullscreenBtn === null || fullscreenBtn === void 0 ? void 0 : fullscreenBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (document.fullscreenElement === document.documentElement) {
+          document.exitFullscreen().catch(error => console.error('Failed to exit browser fullscreen.', error));
+        } else {
+          document.documentElement.requestFullscreen().catch(error => console.error('Failed to enter browser fullscreen.', error));
+        }
+        this.scheduleHide();
       });
       const prevBtn = this.hudElem.querySelector('.ytpa-hud-prev-preset');
       const nextBtn = this.hudElem.querySelector('.ytpa-hud-next-preset');
@@ -4046,6 +4105,15 @@ Click on the questionmark for more and updated information about these artifacts
       const slider = this.hudElem.querySelector('.ytpa-hud-slider');
       if (slider && this.settings.brightness != null) {
         slider.value = this.settings.brightness;
+      }
+      const fullscreenBtn = this.hudElem.querySelector('.ytpa-hud-fullscreen-btn');
+      const isFullscreen = document.fullscreenElement === document.documentElement;
+      if (fullscreenBtn) {
+        const label = isFullscreen ? 'Keluar dari layar penuh browser' : 'Masuk layar penuh browser';
+        fullscreenBtn.textContent = isFullscreen ? '⤢' : '⛶';
+        fullscreenBtn.title = label;
+        fullscreenBtn.setAttribute('aria-label', label);
+        fullscreenBtn.classList.toggle('is-active', isFullscreen);
       }
     }
   }
@@ -5226,7 +5294,7 @@ Click on the questionmark for more and updated information about these artifacts
               value = SettingsConfig.find(s => s.name === setting.name).default;
               if (value === this[setting.name]) return;
             }
-            if (['energySaver', 'videoOverlayEnabled', 'frameBlending', 'fixedPosition', 'showFPS', 'showFrametimes', 'showResolutions', 'showBarDetectionStats', 'chromiumDirectVideoOverlayWorkaround', 'chromiumBugVideoJitterWorkaround', 'surroundingContentTextAndBtnOnly', 'headerTransparentEnabled', 'horizontalBarsClipPercentageReset', 'detectHorizontalBarSizeEnabled', 'detectColoredHorizontalBarSizeEnabled', 'detectVerticalBarSizeEnabled', 'detectVideoFillScaleEnabled', 'directionTopEnabled', 'directionRightEnabled', 'directionBottomEnabled', 'directionLeftEnabled', 'advancedSettings', 'relatedScrollbar', 'hideScrollbar', 'immersiveTheaterView', 'webGL', 'layoutPerformanceImprovements', 'prioritizePageLoadSpeed', 'enableInPictureInPicture', 'enableInEmbed', 'enableInVRVideos'].some(name => name === setting.name)) {
+            if (['energySaver', 'videoOverlayEnabled', 'frameBlending', 'fixedPosition', 'showFPS', 'showFrametimes', 'showResolutions', 'showBarDetectionStats', 'chromiumDirectVideoOverlayWorkaround', 'chromiumBugVideoJitterWorkaround', 'surroundingContentTextAndBtnOnly', 'headerTransparentEnabled', 'horizontalBarsClipPercentageReset', 'detectHorizontalBarSizeEnabled', 'detectColoredHorizontalBarSizeEnabled', 'detectVerticalBarSizeEnabled', 'detectVideoFillScaleEnabled', 'directionTopEnabled', 'directionRightEnabled', 'directionBottomEnabled', 'directionLeftEnabled', 'advancedSettings', 'relatedScrollbar', 'hideScrollbar', 'immersiveTheaterView', 'webGL', 'layoutPerformanceImprovements', 'prioritizePageLoadSpeed', 'enableInPictureInPicture', 'enableInEmbed', 'enableInVRVideos', 'audioReactive', 'videoBeatPulse', 'nightShift', 'smartLetterboxCrop', 'starlightParticles', 'audioKickBurst', 'anamorphicFlare', 'ecoGpuDynamic', 'crtScanlines', 'cinemaVignette', 'pauseAmbientBreathing', 'interactiveMouseGlow', 'stickyMiniPlayer'].some(name => name === setting.name)) {
               if (setting.name !== 'webGL') this.set(setting.name, value);
               this.menuElem.querySelector(getSettingQuerySelector(setting.name)).setAttribute('aria-checked', value);
             }
@@ -5557,6 +5625,9 @@ Click on the questionmark for more and updated information about these artifacts
       }
       if (name === 'audioReactive') {
         audioReactiveEngine.setEnabled(value);
+      }
+      if (name === 'videoBeatPulse') {
+        audioReactiveEngine.setVideoBeatPulseEnabled(value);
       }
       if (name === 'starlightParticles') {
         atmosphereParticleEngine.setEnabled(value);
@@ -9593,8 +9664,9 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${ambientlightBudge
       if (this.projectorsElem) {
         var _this$settings;
         audioReactiveEngine.attach(this.videoElem, this.projectorsElem);
-        if ((_this$settings = this.settings) !== null && _this$settings !== void 0 && _this$settings.audioReactive) {
-          audioReactiveEngine.setEnabled(true);
+        if (_this$settings = this.settings) {
+          audioReactiveEngine.setEnabled(!!_this$settings.audioReactive);
+          audioReactiveEngine.setVideoBeatPulseEnabled(!!_this$settings.videoBeatPulse);
         }
         atmosphereParticleEngine.attach(this.projectorsElem, this.videoElem);
         if (this.settings && this.settings.starlightParticles !== false) {
@@ -10102,8 +10174,9 @@ Video ready state: ${readyStateToString(videoElem === null || videoElem === void
       if (this.videoElem && this.projectorsElem) {
         var _this$settings2;
         audioReactiveEngine.attach(this.videoElem, this.projectorsElem);
-        if ((_this$settings2 = this.settings) !== null && _this$settings2 !== void 0 && _this$settings2.audioReactive) {
-          audioReactiveEngine.setEnabled(true);
+        if (_this$settings2 = this.settings) {
+          audioReactiveEngine.setEnabled(!!_this$settings2.audioReactive);
+          audioReactiveEngine.setVideoBeatPulseEnabled(!!_this$settings2.videoBeatPulse);
         }
         atmosphereParticleEngine.attach(this.projectorsElem, this.videoElem);
         if (this.settings && this.settings.starlightParticles !== false) {

@@ -320,6 +320,11 @@
         </button>
       </div>
 
+      <div class="custom-settings-actions">
+        <button type="button" class="btn" id="saveCustomSettingsBtn">💾 Simpan Pengaturan Saya</button>
+        <button type="button" class="btn" id="applyCustomSettingsBtn" disabled>↩️ Gunakan Pengaturan Saya</button>
+        <button type="button" class="btn btn-reset-defaults" id="resetAllSettingsBtn">🔄 Reset Semua ke Default</button>
+      </div>
       <div id="presetFeedback" class="preset-feedback" role="status" aria-live="polite"></div>
     </section>
 
@@ -488,6 +493,14 @@
             <span class="toggle-desc">Ambient glow berdenyut multi-frekuensi mengikuti hentakan sub-bass, vokal mid, dan treble video secara dinamis.</span>
           </div>
           <input type="checkbox" id="toggleAudioReactive" class="apple-switch" />
+        </label>
+
+        <label class="toggle-card">
+          <div class="toggle-info">
+            <span class="toggle-title">💓 Video Border Beat Pulse</span>
+            <span class="toggle-desc">Border video berdenyut mengikuti beat audio. Bisa digunakan tanpa mengaktifkan Audio-Reactive Glow.</span>
+          </div>
+          <input type="checkbox" id="toggleVideoBeatPulse" class="apple-switch" />
         </label>
 
         <label class="toggle-card">

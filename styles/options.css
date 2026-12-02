@@ -364,6 +364,19 @@ h2 {
   gap: 8px;
 }
 
+.custom-settings-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-reset-defaults {
+  grid-column: 1 / -1;
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #fca5a5;
+}
+
 .preset-btn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -440,6 +453,12 @@ h2 {
 
 .preset-feedback.visible {
   display: block;
+}
+
+.preset-feedback.has-error {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
 }
 
 @keyframes fadeIn {

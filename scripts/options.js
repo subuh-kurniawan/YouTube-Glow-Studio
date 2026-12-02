@@ -427,6 +427,13 @@
     default: false,
     new: true
   }, {
+    name: 'videoBeatPulse',
+    label: '💓 Video Border Beat Pulse',
+    description: 'Border video berdenyut mengikuti hentakan beat audio',
+    type: 'checkbox',
+    default: false,
+    new: true
+  }, {
     name: 'starlightParticles',
     label: '🌟 Cinematic Atmosphere Particles (Starlight Embers)',
     description: 'Partikel cahaya melayang organik di sekitar glow yang bereaksi terhadap ritme',
@@ -2180,6 +2187,104 @@ Click on the questionmark for more and updated information about these artifacts
 
   const presetButtons = document.querySelectorAll('.preset-btn');
   const presetFeedback = document.querySelector('#presetFeedback');
+  const CUSTOM_SETTINGS_STORAGE_KEY = 'customUserSettingsProfile';
+  const EXTRA_SETTING_DEFAULTS = {
+    'setting-layoutMode': 'default',
+    'setting-cinemaVideoFilter': 'none',
+    'setting-homepageGlowEnabled': true,
+    'setting-homepageAuraStyle': 'aurora'
+  };
+  const INTERNAL_SETTING_KEYS = new Set(['setting-webGLCrash', 'setting-webGLCrashVersion']);
+  const saveCustomSettingsButton = document.querySelector('#saveCustomSettingsBtn');
+  const applyCustomSettingsButton = document.querySelector('#applyCustomSettingsBtn');
+  const resetAllSettingsButton = document.querySelector('#resetAllSettingsBtn');
+
+  function isCustomSettingsProfile(profile) {
+    return profile && profile.version === 1 && profile.settings && typeof profile.settings === 'object' && !Array.isArray(profile.settings) && Object.keys(profile.settings).some(key => key.startsWith('setting-'));
+  }
+
+  function showPresetFeedback(message, hasError = false) {
+    if (!presetFeedback) return;
+    presetFeedback.textContent = message;
+    presetFeedback.classList.toggle('has-error', hasError);
+    presetFeedback.classList.add('visible');
+  }
+
+  storage.get(CUSTOM_SETTINGS_STORAGE_KEY, true).then(profile => {
+    if (applyCustomSettingsButton) applyCustomSettingsButton.disabled = !isCustomSettingsProfile(profile);
+  }).catch(ex => {
+    console.error('Failed to load custom settings profile', ex);
+    showPresetFeedback(`Gagal memuat pengaturan custom: ${ex.message}`, true);
+  });
+
+  on(saveCustomSettingsButton, 'click', async () => {
+    try {
+      const current = await storage.get(null, true);
+      const settings = {};
+      for (const [key, value] of Object.entries(current)) {
+        if (key.startsWith('setting-') && key !== 'setting-activePresetId' && !INTERNAL_SETTING_KEYS.has(key)) {
+          settings[key] = value;
+        }
+      }
+      for (const setting of SettingsConfig) {
+        if (setting.name && settings[`setting-${setting.name}`] === undefined) {
+          settings[`setting-${setting.name}`] = setting.default;
+        }
+      }
+      Object.assign(settings, Object.fromEntries(Object.entries(EXTRA_SETTING_DEFAULTS).filter(([key]) => settings[key] === undefined)));
+      const smartLightConfig = current.smartLightConfig || { enabled: false, driver: 'wled', host: '', hueApiKey: '', hueLightId: '1' };
+      await storage.set({
+        [CUSTOM_SETTINGS_STORAGE_KEY]: {
+          version: 1,
+          savedAt: new Date().toISOString(),
+          settings,
+          smartLightConfig
+        }
+      }, undefined, true);
+      if (applyCustomSettingsButton) applyCustomSettingsButton.disabled = false;
+      showPresetFeedback('✓ Pengaturan custom berhasil disimpan di penyimpanan lokal browser ini.');
+    } catch (ex) {
+      console.error('Failed to save custom settings', ex);
+      showPresetFeedback(`Gagal menyimpan pengaturan custom: ${ex.message}`, true);
+    }
+  });
+
+  on(applyCustomSettingsButton, 'click', async () => {
+    try {
+      const profile = await storage.get(CUSTOM_SETTINGS_STORAGE_KEY, true);
+      if (!isCustomSettingsProfile(profile)) throw new Error('Profil custom belum tersedia atau tidak valid.');
+      const updates = Object.fromEntries(Object.entries(profile.settings).filter(([key]) => key.startsWith('setting-')));
+      if (profile.smartLightConfig && typeof profile.smartLightConfig === 'object') {
+        updates.smartLightConfig = profile.smartLightConfig;
+      }
+      await storage.set(updates, undefined, true);
+      showPresetFeedback('✓ Pengaturan custom diterapkan. Halaman pengaturan akan dimuat ulang.');
+      setTimeout(() => window.location.reload(), 1200);
+    } catch (ex) {
+      console.error('Failed to apply custom settings', ex);
+      showPresetFeedback(`Gagal menerapkan pengaturan custom: ${ex.message}`, true);
+    }
+  });
+
+  on(resetAllSettingsButton, 'click', async () => {
+    if (!window.confirm('Reset semua pengaturan ke default, termasuk konfigurasi lampu? Profil custom yang tersimpan tetap tersedia.')) return;
+    try {
+      const current = await storage.get(null, true);
+      const defaults = Object.fromEntries(SettingsConfig.filter(setting => setting.name).map(setting => [`setting-${setting.name}`, setting.default]));
+      Object.assign(defaults, EXTRA_SETTING_DEFAULTS, {
+        smartLightConfig: { enabled: false, driver: 'wled', host: '', hueApiKey: '', hueLightId: '1' }
+      });
+      const keysToRemove = Object.keys(current).filter(key => key.startsWith('setting-') && !INTERNAL_SETTING_KEYS.has(key) && !Object.hasOwn(defaults, key));
+      await storage.set(defaults, undefined, true);
+      await Promise.all(keysToRemove.map(key => storage.set(key, undefined, true)));
+      showPresetFeedback('✓ Semua pengaturan dikembalikan ke default. Halaman pengaturan akan dimuat ulang.');
+      setTimeout(() => window.location.reload(), 1200);
+    } catch (ex) {
+      console.error('Failed to reset settings', ex);
+      showPresetFeedback(`Gagal mereset pengaturan: ${ex.message}`, true);
+    }
+  });
+
   for (const btn of presetButtons) {
     btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
   }
@@ -2228,6 +2333,7 @@ Click on the questionmark for more and updated information about these artifacts
           var _btn$querySelector;
           const name = ((_btn$querySelector = btn.querySelector('.preset-name')) === null || _btn$querySelector === void 0 ? void 0 : _btn$querySelector.textContent) || presetKey;
           presetFeedback.textContent = `✓ Preset "${name}" langsung aktif secara On-the-Fly!`;
+          presetFeedback.classList.remove('has-error');
           presetFeedback.classList.add('visible');
           setTimeout(() => {
             presetFeedback.classList.remove('visible');
@@ -2237,12 +2343,14 @@ Click on the questionmark for more and updated information about these artifacts
         console.error('Failed to apply preset', ex);
         if (presetFeedback) {
           presetFeedback.textContent = `Gagal menerapkan preset: ${ex === null || ex === void 0 ? void 0 : ex.message}`;
+          presetFeedback.classList.add('has-error');
           presetFeedback.classList.add('visible');
         }
       }
     });
   }
   const audioToggle = document.querySelector('#toggleAudioReactive');
+  const videoBeatPulseToggle = document.querySelector('#toggleVideoBeatPulse');
   const nightToggle = document.querySelector('#toggleNightShift');
   const cropToggle = document.querySelector('#toggleLetterboxCrop');
   const crtToggle = document.querySelector('#toggleCrtScanlines');
@@ -2274,8 +2382,9 @@ Click on the questionmark for more and updated information about these artifacts
   const anamorphicFlareToggle = document.querySelector('#toggleAnamorphicFlare');
   const ecoGpuDynamicToggle = document.querySelector('#toggleEcoGpuDynamic');
 
-  storage.get(['setting-audioReactive', 'setting-nightShift', 'setting-smartLetterboxCrop', 'setting-crtScanlines', 'setting-cinemaVignette', 'setting-pauseAmbientBreathing', 'setting-interactiveMouseGlow', 'setting-stickyMiniPlayer', 'setting-starlightParticles', 'setting-audioKickBurst', 'setting-anamorphicFlare', 'setting-ecoGpuDynamic']).then(stored => {
+  storage.get(['setting-audioReactive', 'setting-videoBeatPulse', 'setting-nightShift', 'setting-smartLetterboxCrop', 'setting-crtScanlines', 'setting-cinemaVignette', 'setting-pauseAmbientBreathing', 'setting-interactiveMouseGlow', 'setting-stickyMiniPlayer', 'setting-starlightParticles', 'setting-audioKickBurst', 'setting-anamorphicFlare', 'setting-ecoGpuDynamic']).then(stored => {
     if (audioToggle) audioToggle.checked = !!stored['setting-audioReactive'];
+    if (videoBeatPulseToggle) videoBeatPulseToggle.checked = !!stored['setting-videoBeatPulse'];
     if (nightToggle) nightToggle.checked = !!stored['setting-nightShift'];
     if (cropToggle) cropToggle.checked = stored['setting-smartLetterboxCrop'] !== false;
     if (crtToggle) crtToggle.checked = !!stored['setting-crtScanlines'];
@@ -2313,6 +2422,9 @@ Click on the questionmark for more and updated information about these artifacts
   audioToggle === null || audioToggle === void 0 ? void 0 : audioToggle.addEventListener('change', async () => {
     syncPreviewEffects();
     await storage.set('setting-audioReactive', audioToggle.checked);
+  });
+  videoBeatPulseToggle === null || videoBeatPulseToggle === void 0 ? void 0 : videoBeatPulseToggle.addEventListener('change', async () => {
+    await storage.set('setting-videoBeatPulse', videoBeatPulseToggle.checked);
   });
   nightToggle === null || nightToggle === void 0 ? void 0 : nightToggle.addEventListener('change', async () => {
     syncPreviewEffects();

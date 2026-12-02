@@ -464,6 +464,26 @@ html[data-ambientlight-enabled] .html5-video-player.ended-mode .html5-video-cont
 html[data-ambientlight-enabled] .html5-main-video {
   transform-origin: center center;
   transform: var(--video-transform);
+  border-radius: 18px;
+}
+html[data-ambientlight-enabled] .html5-video-player.ytp-fullscreen .html5-main-video {
+  border-radius: 0;
+}
+html[data-ambientlight-enabled] .html5-video-player.ytpa-video-beat-pulse-active .html5-video-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border: 2px solid rgba(56, 189, 248, 0.9);
+  border-radius: 18px;
+  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.75), 0 0 24px rgba(56, 189, 248, 0.9);
+  opacity: var(--ytpa-video-beat-pulse, 0);
+  pointer-events: none;
+  transition: opacity 70ms linear;
+}
+html[data-ambientlight-enabled] ytd-watch-flexy[theater] .html5-video-player:not(.ytp-fullscreen) .html5-video-container,
+html[data-ambientlight-enabled] ytd-watch-grid[theater] .html5-video-player:not(.ytp-fullscreen) .html5-video-container {
+  border-radius: 18px !important;
 }
 html[data-ambientlight-enabled] .html5-main-video.ambientlight__chromium-bug-direct-video-overlay-workaround {
   clip-path: inset(0% 0%);
